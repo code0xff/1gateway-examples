@@ -70,6 +70,11 @@ console.log(await res.json());
 | [`examples/hwp-to-markdown.ts`](examples/hwp-to-markdown.ts) | HWP/HWPX (Hancom) file or URL → Markdown |
 | [`examples/time-and-satellite.ts`](examples/time-and-satellite.ts) | Time-zone work-hours overlap, business days (KR/US/…), Sentinel-2 satellite compare & trend |
 | [`examples/trading-data.ts`](examples/trading-data.ts) | Hyperliquid funding history & extremes/OI movers, batch Base/Solana DEX prices with price impact |
+| [`examples/webhook-verify/`](examples/webhook-verify/) | Verify the signature on webhooks from watches, timers, approvals, email, Agent Run and jobs (Node.js, Python) |
+| [`integrations/vercel-ai-sdk/`](integrations/vercel-ai-sdk/) | A Vercel AI SDK agent with a tool backed by a paid 1gateway endpoint |
+| [`integrations/langchain-python/`](integrations/langchain-python/) | The same agent in Python with LangChain and the official `x402` client |
+| [`integrations/agentkit/`](integrations/agentkit/) | Coinbase AgentKit's built-in x402 action provider calling 1gateway |
+| [`integrations/ci-sepolia-topup/`](integrations/ci-sepolia-topup/) | Keep a Sepolia deployer funded from CI: buy 0.1 or 1 SepETH only when the balance is low |
 | [`mcp/claude-code.md`](mcp/claude-code.md) | Add the remote MCP server to Claude Code |
 | [`mcp/cursor.md`](mcp/cursor.md) | Add the remote MCP server to Cursor |
 
