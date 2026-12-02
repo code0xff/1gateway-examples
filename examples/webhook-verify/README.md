@@ -23,16 +23,16 @@ and 1gateway know the secret.
 
 | File | What it is |
 |---|---|
-| [verify.mjs](verify.mjs) | `verify1gateway(secret, header, rawBody)` for Node.js, no dependencies |
-| [server.mjs](server.mjs) | A minimal receiver: `WEBHOOK_SECRET=<secret> node server.mjs` |
+| [verify.ts](verify.ts) | `verify1gateway(secret, header, rawBody)` for Node.js (TypeScript), no dependencies |
+| [server.ts](server.ts) | A minimal receiver: `WEBHOOK_SECRET=<secret> npx tsx examples/webhook-verify/server.ts` |
 | [verify.py](verify.py) | `verify_1gateway(secret, header, raw_body)` for Python 3.10+, standard library only |
 | [vectors.json](vectors.json) | A request signed the way the 1gateway server signs, used by the tests |
 
 ## Test
 
 ```bash
-node --test verify.test.mjs   # or, from the repo root: npm run webhook-verify-test
+npm run webhook-verify-test            # from the repo root (TypeScript, via tsx)
 python3 -m unittest test_verify
 ```
 
-Node.js 20 or later.
+Node.js 20 or later; `npm install` at the repo root first.

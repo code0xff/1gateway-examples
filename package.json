@@ -15,7 +15,7 @@
     "time-and-satellite": "tsx examples/time-and-satellite.ts",
     "trading-data": "tsx examples/trading-data.ts",
     "typecheck": "tsc --noEmit",
-    "webhook-verify-test": "node --test examples/webhook-verify/verify.test.mjs"
+    "webhook-verify-test": "tsx --test examples/webhook-verify/verify.test.ts"
   },
   "dependencies": {
     "@x402/evm": "^2.33.0",
