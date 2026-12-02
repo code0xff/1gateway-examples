@@ -115,23 +115,29 @@ Prices as of 2026-11-18 (live `openapi.json`), USDC per call. The 402 quote is a
 
 ## Agent cloud
 
-Tools an agent uses while it works: storage, scheduling, people and code. Files, key-value data and memories belong to
-the paying wallet, so those routes need an EVM payment (Base, Monad, Polygon or Arbitrum); email does too, because the
-recipient agrees to mail from one wallet. Timers, approvals, inboxes and webhooks return a secret instead, and reading
-their status with it is free.
+Tools an agent uses while it works: storage, scheduling, people and code. Files, key-value data, queues and memories
+belong to the paying wallet, so those routes need an EVM payment (Base, Monad, Polygon or Arbitrum); email does too,
+because the recipient agrees to mail from one wallet. Watches, timers, approvals, inboxes, webhooks and background runs
+return a secret instead: reading their status with it is free, and their webhooks are signed
+(see [`examples/webhook-verify/`](examples/webhook-verify/)).
 
 | Path | What | Price |
 |---|---|---|
-| `/v1/files/upload` | Store a file (PNG, JPEG, WebP, PDF, JSON, text) for up to 7 days; private or public link | $0.006+ by size |
-| `/v1/files/info`, `list`, `sign`, `visibility`, `delete` | Manage your files: details, list, signed download URL, public/private, delete | $0.002 each |
-| `/v1/agent/kv/put`, `get`, `list`, `delete`, `touch` | Key-value storage per wallet, TTL 1-90 days | $0.002–$0.0036+ |
-| `/v1/agent/memory/put`, `search`, `delete` | Notes the wallet saves and finds again by meaning (vector search) | $0.002–$0.004 |
+| `/v1/agent/files/upload` | Store a file (PNG, JPEG, WebP, PDF, JSON, text) for 1-30 days (default 7); private or public link on 1storage.dev | $0.006+ by size and screened text, quoted before payment |
+| `/v1/agent/files/info`, `list`, `sign`, `visibility`, `delete` | Manage your files: details, list, signed download URL, public/private, delete | $0.002 each |
+| `/v1/agent/kv/put`, `get`, `list`, `delete`, `touch` | Key-value storage per wallet, TTL 1-90 days | put $0.003, others $0.002 |
+| `/v1/agent/queue/push`, `claim`, `ack`, `nack`, `stats` | A work queue per wallet: each job goes to one worker, with leases and dead-lettering | $0.002 each |
+| `/v1/agent/memory/put`, `search`, `delete` | Notes the wallet saves and finds again by meaning (vector search) | put $0.005, search $0.003, delete $0.002 |
+| `/v1/agent/watch` | Alert on a price, wallet balance, whale transfer, filing, insider trade, Hyperliquid position, sanctions listing or site status, for 1-30 days | $0.001 + $0.002 per day ($0.004 per day for site status) |
 | `/v1/agent/timer` | Signed webhook callback later: once, every N seconds, or on a cron schedule in any time zone | $0.003; $0.002 per callback when repeating |
 | `/v1/agent/approval` | Ask a person to approve, pick an option or fill in a short form; answer by webhook or polling | $0.01 |
 | `/v1/agent/email/send` | Email a person who agreed to mail from your wallet (consent request first, one-click unsubscribe) | $0.02 |
-| `/v1/agent/inbox` | A receive-only email address for 24 h (sign-up mail; codes and links pulled out) | $0.01 |
+| `/v1/agent/inbox` | A receive-only email address for 1, 7 or 30 days (codes and links pulled out); extend with `/v1/agent/inbox/extend` | $0.01 / $0.03 / $0.10 |
 | `/v1/agent/webhook` | A public URL that stores incoming requests (webhooks, callbacks) for 1-168 h | $0.01 |
-| `/v1/agent/sandbox/run` | Run a short Python or Node.js program in a fresh container (no internet, 30 s); stdout and output files back | $0.005 |
+| `/v1/agent/run` | Run Python, Node.js or TypeScript in a fresh container: 30 s in the response, or up to 10 min with `background=true`; HTTP/HTTPS allowed | $0.005; $0.008 in background |
+| `/v1/agent/job` | Run code on a schedule (cron or every N seconds), paid per run from prepaid credits | free to create; $0.007 per run in credits |
+
+Prices change; the 402 response and https://1gateway.dev/agents.md always have the current ones.
 
 ## Notes
 

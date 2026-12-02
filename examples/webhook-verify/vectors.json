@@ -1,0 +1,7 @@
+{
+  "note": "Signed the way the 1gateway server signs (hmacHex(sha256Hex(secret), `${t}.${body}`)).",
+  "secret": "ws_abababababababababababababababababababababababab",
+  "body": "{\"event\":\"watch.price_below\",\"data\":{\"value\":1999.5}}",
+  "t": 1796212500,
+  "header": "t=1796212500,v1=bcec040e34ccd007985d395dde646cebba7f6629cb757de2dee39f44609f3954"
+}
