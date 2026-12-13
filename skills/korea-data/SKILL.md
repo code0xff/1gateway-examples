@@ -27,14 +27,14 @@ answer in Korean XML) and returns normalized English JSON with Korean names kept
 
 | Path | What | Price |
 |---|---|---|
-| `/v1/realestate/apartment-trades` | Korea apartment sale transactions (MOLIT) — English JSON with KRW & USD | $0.0045 |
-| `/v1/realestate/apartment-trades/summary` | Korea apartment price summary for a district-month (count, median/avg price and price per m²) | $0.0045 |
-| `/v1/calendar/holidays` | Korea public holidays for a year (KASI), English names | $0.0027 |
-| `/v1/weather/forecast` | Korea short-term weather forecast (KMA) by latitude/longitude | $0.0045 |
-| `/v1/trade/pulse` | Korea Trade Pulse: latest export flash, 12-month trend and semiconductor detail in one call | $0.0045 |
-| `/v1/trade/exports/10day` | Korea 10-day export flash (Korea Customs): totals, YoY, top items and markets | $0.0045 |
-| `/v1/trade/hs` | Korea monthly exports/imports by HS code (Korea Customs), English HS descriptions, YoY | $0.0045 |
-| `/v1/macro/ecos` | Bank of Korea ECOS statistics (BOK-authored series only) with attribution | $0.0045 |
+| `/v1/realestate/apartment-trades` | Korea apartment sale transactions (MOLIT) — English JSON with KRW & USD | $0.005 |
+| `/v1/realestate/apartment-trades/summary` | Korea apartment price summary for a district-month (count, median/avg price and price per m²) | $0.005 |
+| `/v1/calendar/holidays` | Korea public holidays for a year (KASI), English names | $0.003 |
+| `/v1/weather/forecast` | Korea short-term weather forecast (KMA) by latitude/longitude | $0.005 |
+| `/v1/trade/pulse` | Korea Trade Pulse: latest export flash, 12-month trend and semiconductor detail in one call | $0.005 |
+| `/v1/trade/exports/10day` | Korea 10-day export flash (Korea Customs): totals, YoY, top items and markets | $0.005 |
+| `/v1/trade/hs` | Korea monthly exports/imports by HS code (Korea Customs), English HS descriptions, YoY | $0.005 |
+| `/v1/macro/ecos` | Bank of Korea ECOS statistics (BOK-authored series only) with attribution | $0.005 |
 
 ## How to call (remote, no install needed)
 
@@ -65,7 +65,7 @@ console.log(await res.json());
 
 ## Endpoint details
 
-### Korea apartment sale transactions (MOLIT) — English JSON with KRW & USD ($0.0045)
+### Korea apartment sale transactions (MOLIT) — English JSON with KRW & USD ($0.005)
 
 `GET /v1/realestate/apartment-trades`. Source: MOLIT via data.go.kr #15126469.
 
@@ -76,7 +76,7 @@ console.log(await res.json());
 npx agentcash fetch "https://1gateway.dev/v1/realestate/apartment-trades?region=11680&month=202609"
 ```
 
-### Korea apartment price summary for a district-month (count, median/avg price and price per m²) ($0.0045)
+### Korea apartment price summary for a district-month (count, median/avg price and price per m²) ($0.005)
 
 `GET /v1/realestate/apartment-trades/summary`. Source: MOLIT via data.go.kr #15126469 (aggregated).
 
@@ -87,7 +87,7 @@ npx agentcash fetch "https://1gateway.dev/v1/realestate/apartment-trades?region=
 npx agentcash fetch "https://1gateway.dev/v1/realestate/apartment-trades/summary?region=11680&month=202609"
 ```
 
-### Korea public holidays for a year (KASI), English names ($0.0027)
+### Korea public holidays for a year (KASI), English names ($0.003)
 
 `GET /v1/calendar/holidays`. Source: KASI via data.go.kr #15012690.
 
@@ -97,7 +97,7 @@ npx agentcash fetch "https://1gateway.dev/v1/realestate/apartment-trades/summary
 npx agentcash fetch "https://1gateway.dev/v1/calendar/holidays?year=2026"
 ```
 
-### Korea short-term weather forecast (KMA) by latitude/longitude ($0.0045)
+### Korea short-term weather forecast (KMA) by latitude/longitude ($0.005)
 
 `GET /v1/weather/forecast`. Source: KMA via data.go.kr #15084084.
 
@@ -108,7 +108,7 @@ npx agentcash fetch "https://1gateway.dev/v1/calendar/holidays?year=2026"
 npx agentcash fetch "https://1gateway.dev/v1/weather/forecast?lat=37.5665&lon=126.978"
 ```
 
-### Korea Trade Pulse: latest export flash, 12-month trend and semiconductor detail in one call ($0.0045)
+### Korea Trade Pulse: latest export flash, 12-month trend and semiconductor detail in one call ($0.005)
 
 `GET /v1/trade/pulse`. Source: Korea Customs Service via data.go.kr #15157908, #15157941, #15101609 (aggregated).
 
@@ -118,7 +118,7 @@ npx agentcash fetch "https://1gateway.dev/v1/weather/forecast?lat=37.5665&lon=12
 npx agentcash fetch "https://1gateway.dev/v1/trade/pulse"
 ```
 
-### Korea 10-day export flash (Korea Customs): totals, YoY, top items and markets ($0.0045)
+### Korea 10-day export flash (Korea Customs): totals, YoY, top items and markets ($0.005)
 
 `GET /v1/trade/exports/10day`. Source: Korea Customs Service via data.go.kr #15157908, #15157941.
 
@@ -129,7 +129,7 @@ npx agentcash fetch "https://1gateway.dev/v1/trade/pulse"
 npx agentcash fetch "https://1gateway.dev/v1/trade/exports/10day?month=202609&period=full"
 ```
 
-### Korea monthly exports/imports by HS code (Korea Customs), English HS descriptions, YoY ($0.0045)
+### Korea monthly exports/imports by HS code (Korea Customs), English HS descriptions, YoY ($0.005)
 
 `GET /v1/trade/hs`. Source: Korea Customs Service via data.go.kr #15101609.
 
@@ -142,7 +142,7 @@ npx agentcash fetch "https://1gateway.dev/v1/trade/exports/10day?month=202609&pe
 npx agentcash fetch "https://1gateway.dev/v1/trade/hs?hs=8542&month=202608&limit=20&sort=exports"
 ```
 
-### Bank of Korea ECOS statistics (BOK-authored series only) with attribution ($0.0045)
+### Bank of Korea ECOS statistics (BOK-authored series only) with attribution ($0.005)
 
 `GET /v1/macro/ecos`. Source: Bank of Korea ECOS Open API.
 

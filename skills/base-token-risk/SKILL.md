@@ -25,7 +25,7 @@ contract risk signals, each with the block number and evidence.
 
 ## Price
 
-$0.009 USDC per call. Invalid addresses, bad checksums and EOAs (no contract code) are rejected with 400
+$0.01 USDC per call. Invalid addresses, bad checksums and EOAs (no contract code) are rejected with 400
 before payment, so they are not charged.
 
 ## Endpoint

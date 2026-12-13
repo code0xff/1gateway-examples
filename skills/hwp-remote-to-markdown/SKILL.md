@@ -32,9 +32,9 @@ Python or native parser on the agent's machine.
 
 | Type | Price |
 |---|---|
-| Web page / HTML / plain text | $0.0027 |
-| PDF, DOCX | $0.0045 |
-| HWP, HWPX (Hancom) | $0.009 |
+| Web page / HTML / plain text | $0.003 |
+| PDF, DOCX | $0.005 |
+| HWP, HWPX (Hancom) | $0.01 |
 
 ## Endpoint
 
