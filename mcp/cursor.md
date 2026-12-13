@@ -23,7 +23,7 @@ Cursor shows the tools and prices, but it cannot sign x402 payments, so a paid c
       "command": "npx",
       "args": ["-y", "1gateway-mcp"],
       "env": {
-        "ONEGATEWAY_EVM_PRIVATE_KEY": "0x...",
+        "ONEGATEWAY_EVM_PRIVATE_KEY": "0xYOUR_PRIVATE_KEY",
         "ONEGATEWAY_MAX_PER_CALL_USD": "0.05",
         "ONEGATEWAY_MAX_TOTAL_USD": "1.00"
       }
@@ -32,6 +32,6 @@ Cursor shows the tools and prices, but it cannot sign x402 payments, so a paid c
 }
 ```
 
-Use a dedicated wallet with a small USDC balance. The proxy pays on any network in the quote that it can sign for, and stays within the per-call and session caps.
+Without a key the proxy creates a wallet at `~/.1gateway/wallet.json` on its first run and prints the address: fund it with a few dollars of USDC on Base and back the file up. Use a dedicated wallet with a small USDC balance. The proxy pays on any network in the quote that it can sign for, and stays within the per-call and session caps.
 
 See `claude-code.md` for how the payment flow works.

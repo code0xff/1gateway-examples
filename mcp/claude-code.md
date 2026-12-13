@@ -40,7 +40,7 @@ The payment flow:
 Claude Code:
 
 ```bash
-claude mcp add 1gateway --env ONEGATEWAY_EVM_PRIVATE_KEY=0x... -- npx -y 1gateway-mcp
+claude mcp add 1gateway --env ONEGATEWAY_EVM_PRIVATE_KEY=0xYOUR_PRIVATE_KEY -- npx -y 1gateway-mcp
 ```
 
 Claude Desktop (`claude_desktop_config.json`):
@@ -52,7 +52,7 @@ Claude Desktop (`claude_desktop_config.json`):
       "command": "npx",
       "args": ["-y", "1gateway-mcp"],
       "env": {
-        "ONEGATEWAY_EVM_PRIVATE_KEY": "0x...",
+        "ONEGATEWAY_EVM_PRIVATE_KEY": "0xYOUR_PRIVATE_KEY",
         "ONEGATEWAY_MAX_PER_CALL_USD": "0.05",
         "ONEGATEWAY_MAX_TOTAL_USD": "1.00"
       }
@@ -61,6 +61,6 @@ Claude Desktop (`claude_desktop_config.json`):
 }
 ```
 
-Use a dedicated wallet that holds only a small USDC balance. The proxy pays on any network in the quote that it can sign for: any EVM network with `ONEGATEWAY_EVM_PRIVATE_KEY`, and Solana with `ONEGATEWAY_SVM_PRIVATE_KEY`. `ONEGATEWAY_NETWORKS` narrows the list, for example `base,polygon`. Defaults: $0.05 per call, $1.00 per session, payTo pinned to 1gateway. All options are in the package README.
+With no key set, the proxy creates a wallet at `~/.1gateway/wallet.json` on its first run and prints the address: send a few dollars of USDC on Base to it and back the file up. To use a wallet you already have, set `ONEGATEWAY_EVM_PRIVATE_KEY` as above. Use a dedicated wallet that holds only a small USDC balance. `--packs crypto` serves only the crypto tools; see [`funding-scout/`](funding-scout/README.md) for a complete example. The proxy pays on any network in the quote that it can sign for: any EVM network with `ONEGATEWAY_EVM_PRIVATE_KEY`, and Solana with `ONEGATEWAY_SVM_PRIVATE_KEY`. `ONEGATEWAY_NETWORKS` narrows the list, for example `base,polygon`. Defaults: $0.05 per call, $1.00 per session, payTo pinned to 1gateway. All options are in the package README.
 
 **Paying from code.** `@x402/mcp` (`createx402MCPClient`) signs MCP tool calls. You can also call the HTTP endpoints with `@x402/fetch` (see `../examples`).

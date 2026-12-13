@@ -14,6 +14,12 @@
     "hwp-to-markdown": "tsx examples/hwp-to-markdown.ts",
     "time-and-satellite": "tsx examples/time-and-satellite.ts",
     "trading-data": "tsx examples/trading-data.ts",
+    "wallet": "tsx examples/wallet.ts",
+    "pulse-brief": "tsx examples/crypto/pulse-brief/run.ts",
+    "funding-scout": "tsx examples/crypto/funding-scout/run.ts",
+    "token-vet": "tsx examples/crypto/token-vet/run.ts",
+    "crypto-test": "tsx --test examples/crypto/crypto.test.ts",
+    "test": "npm run crypto-test && npm run webhook-verify-test",
     "typecheck": "tsc --noEmit",
     "webhook-verify-test": "tsx --test examples/webhook-verify/verify.test.ts"
   },

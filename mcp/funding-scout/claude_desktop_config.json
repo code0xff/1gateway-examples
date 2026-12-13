@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "1gateway": {
+      "command": "npx",
+      "args": ["-y", "1gateway-mcp", "--packs", "crypto", "--max-per-call", "0.01", "--max-total", "0.10"]
+    }
+  }
+}
