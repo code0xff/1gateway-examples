@@ -189,16 +189,16 @@ return a secret instead: reading their status with it is free, and their webhook
 
 | Path | What | Price |
 |---|---|---|
-| `/v1/agent/files/upload` | Store a file (PNG, JPEG, WebP, PDF, JSON, text) for 1-30 days (default 7); private or public link on 1storage.dev | $0.006+ by size and screened text, quoted before payment |
-| `/v1/agent/files/info`, `list`, `sign`, `visibility`, `delete` | Manage your files: details, list, signed download URL, public/private, delete | from $0.002 (`sign` and `visibility` can cost more for large files) |
+| `/v1/agent/files/upload` | Store a file (PNG, JPEG, WebP, PDF, JSON, CSV, text) for 1-30 days (default 7) with a private or public link on 1storage.dev, or publish an HTML page (up to 1 MB, sandboxed) that people open in a browser | $0.006+ by size and screened text, quoted before payment |
+| `/v1/agent/files/info`, `list`, `sign`, `visibility`, `touch`, `delete` | Manage your files: details, list, signed download URL, public/private, keep longer at the same URL, delete | from $0.002 (`touch` $0.003; `sign` and `visibility` can cost more for large files) |
 | `/v1/agent/kv/put`, `get`, `list`, `delete`, `touch` | Key-value storage per wallet, TTL 1-90 days | put $0.003, others $0.002 |
-| `/v1/agent/queue/push`, `claim`, `ack`, `nack`, `stats` | A work queue per wallet: each job goes to one worker, with leases and dead-lettering | $0.002 each |
-| `/v1/agent/memory/put`, `search`, `delete` | Notes the wallet saves and finds again by meaning (vector search) | put $0.005, search $0.003, delete $0.002 |
+| `/v1/agent/queue/push`, `claim`, `ack`, `nack`, `touch`, `stats` | A work queue per wallet: each job goes to one worker, with leases (extend one with `touch`) and dead-lettering | $0.002 each |
+| `/v1/agent/memory/put`, `search`, `touch`, `delete` | Notes the wallet saves and finds again by meaning (vector search); `touch` keeps one longer | put $0.005, search $0.003, touch and delete $0.002 |
 | `/v1/agent/watch` | Alert on a price, wallet balance, whale transfer, filing, insider trade, Hyperliquid position, sanctions listing or site status, for 1-30 days | $0.001 + $0.002 per day ($0.004 per day for site status) |
 | `/v1/agent/timer` | Signed webhook callback later: once, every N seconds, or on a cron schedule in any time zone | $0.003; $0.002 per callback when repeating |
 | `/v1/agent/approval` | Ask a person to approve, pick an option or fill in a short form; answer by webhook or polling | $0.01 |
 | `/v1/agent/email/send` | Email a person who agreed to mail from your wallet (consent request first, one-click unsubscribe) | $0.02 |
-| `/v1/agent/inbox` | A receive-only email address for 1, 7 or 30 days (codes and links pulled out); extend with `/v1/agent/inbox/extend` | $0.01 / $0.03 / $0.10 |
+| `/v1/agent/inbox` | An email address for 1, 7 or 30 days that receives mail (codes and links pulled out) and sends or replies through `/v1/agent/email/send`; a chosen name for 30 days; extend with `/v1/agent/inbox/extend` | $0.01 / $0.03 / $0.10; $1 with a chosen name |
 | `/v1/agent/webhook` | A public URL that stores incoming requests (webhooks, callbacks) for 1-168 h | $0.01 |
 | `/v1/agent/run` | Run Python, Node.js or TypeScript in a fresh container: 30 s in the response, or up to 10 min with `background=true`; HTTP/HTTPS allowed | $0.005; $0.008 in background |
 | `/v1/agent/job` | Run code on a schedule (cron or every N seconds), paid per run from prepaid credits | free to create; $0.007 per run in credits |
@@ -207,6 +207,11 @@ Prices change; the 402 response and https://1gateway.dev/agents.md always have t
 
 ## Notes
 
+- **Prepaid credits instead of a payment per call.** Sign in with a wallet at https://1gateway.dev/account, buy a $1, $5
+  or $20 pack (purchased credits last 365 days), and give an agent a capped key. A call paid with credits costs $0.001
+  less than its list price, never less than $0.001. Send `Authorization: Bearer <key>` on HTTP routes or on `POST /mcp`;
+  the remote MCP server then pays every tool call from credits, so Claude Desktop, Claude Code and Cursor work without
+  the local proxy. Failed calls are not charged either way.
 - **Networks.** The API accepts USDC at the same price on Base (`eip155:8453`), Monad (`eip155:143`), Polygon (`eip155:137`),
   Arbitrum (`eip155:42161`), Injective (`eip155:1776`, USDC `0xa00C59fF5a080D2b954d0c75e46E22a0c371235a`) and Solana.
   Every 402 lists each option; Base is listed first. Payments settle through the Coinbase CDP facilitator (Injective through
