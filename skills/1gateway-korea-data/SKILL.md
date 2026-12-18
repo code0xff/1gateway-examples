@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.0"
+  version: "1.1.0"
   openclaw:
     emoji: "🇰🇷"
     homepage: https://1gateway.dev
