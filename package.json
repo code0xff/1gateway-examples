@@ -9,6 +9,8 @@
     "node": ">=20"
   },
   "scripts": {
+    "skills": "node scripts/build-skills.mjs",
+    "skills:check": "node scripts/build-skills.mjs --check",
     "quote": "tsx examples/quote.ts",
     "korea-data": "tsx examples/korea-data.ts",
     "hwp-to-markdown": "tsx examples/hwp-to-markdown.ts",

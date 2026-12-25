@@ -82,22 +82,41 @@ Every script prints its total price before it pays, and refuses to pay above `MA
 
 ## Agent skills (skills.sh / ClawHub format)
 
-Four ready-made skills in [`skills/`](skills). Each is remote, no install needed: the skill only tells the agent
-how to call the hosted API with an x402 client (`npx agentcash fetch`, `npx awal x402 pay` or `@x402/fetch`).
+Ready-made skills in [`skills/`](skills). Each is remote, no install needed: the skill only tells the agent how to call the
+hosted API and pay for it (AgentCash, Coinbase Wallet MCP, prepaid 1gateway credits or `@x402/fetch`).
 
-| Skill | What | Price (USDC/call) |
+<!-- skills:start -->
+| Skill | What it covers | Price (USDC/call) |
 |---|---|---|
-| [`1gateway-korea-data`](skills/1gateway-korea-data/SKILL.md) | AgentCash-first pack: KR apt/holidays/company + HWP + web read + doc extract (hardcoded fetch URLs) | $0.002–$0.01 |
-| [`hwp-remote-to-markdown`](skills/hwp-remote-to-markdown/SKILL.md) | HWP/HWPX (also PDF, DOCX, HTML) to Markdown | $0.003–$0.01 |
-| [`korea-data`](skills/korea-data/SKILL.md) | Apartment trades, holidays, weather, trade stats, Bank of Korea ECOS | $0.003–$0.005 |
-| [`base-token-risk`](skills/base-token-risk/SKILL.md) | Base ERC-20 token safety check: honeypot and rug-pull signals | $0.01 |
+| [`web-research`](skills/web-research/SKILL.md) | Web search, page to Markdown, cited answers, page to JSON, news briefs | $0.002–$0.02 |
+| [`crypto-market-data`](skills/crypto-market-data/SKILL.md) | Prices, market pulse, funding across venues, Hyperliquid candles and depth, stablecoins | $0.002–$0.01 |
+| [`wallet-and-transaction-lookup`](skills/wallet-and-transaction-lookup/SKILL.md) | Balances, transactions explained, counterparties, gas and ENS on Base, Ethereum, Arbitrum, Monad and Solana | $0.002–$0.01 |
+| [`base-token-risk`](skills/base-token-risk/SKILL.md) | Honeypot and rug-pull signals for ERC-20 tokens on Base, Ethereum and Arbitrum | $0.002–$0.011 |
+| [`solana-token-check`](skills/solana-token-check/SKILL.md) | Rug-pull signals for Solana tokens, new pump.fun launches | $0.002–$0.01 |
+| [`us-company-research`](skills/us-company-research/SKILL.md) | SEC filings, insider trades, 13F holdings, company intelligence, federal rules | $0.003–$0.035 |
+| [`sanctions-and-kyb-check`](skills/sanctions-and-kyb-check/SKILL.md) | OFAC, EU and UK screening of names, wallets and transactions; LEI and EU VAT | $0.003–$0.02 |
+| [`package-security-check`](skills/package-security-check/SKILL.md) | Known vulnerabilities, license and health of npm, PyPI, crates.io and Go packages | $0.003–$0.01 |
+| [`document-tools`](skills/document-tools/SKILL.md) | PDF, DOCX and web page to Markdown, OCR, key facts as JSON, PDF and PNG rendering, screenshots | $0.003–$0.015 |
+| [`hwp-remote-to-markdown`](skills/hwp-remote-to-markdown/SKILL.md) | Korean HWP/HWPX (also PDF, DOCX, HTML) to Markdown | $0.003–$0.01 |
+| [`ai-media-tools`](skills/ai-media-tools/SKILL.md) | Image generation, image understanding, transcription, speech, translation | $0.003–$0.064 |
+| [`agent-run-and-storage`](skills/agent-run-and-storage/SKILL.md) | Isolated code runs, files and pages, key-value data, semantic memory, work queue | $0.002–$0.1848 |
+| [`agent-email-and-approval`](skills/agent-email-and-approval/SKILL.md) | Email inbox and sending, human approval, timers, webhook inbox | $0.003–$1.00 |
+| [`weather-fx-and-time`](skills/weather-fx-and-time/SKILL.md) | World weather, ECB exchange rates, time zones, meeting times, business days | $0.002–$0.003 |
+| [`website-and-domain-check`](skills/website-and-domain-check/SKILL.md) | Uptime, security and SEO audit, DNS and domain age, metadata, email address check | $0.002–$0.01 |
+| [`satellite-imagery`](skills/satellite-imagery/SKILL.md) | Recent Sentinel-2 images, before and after, vegetation trend | $0.01–$0.02 |
+| [`korea-data`](skills/korea-data/SKILL.md) | Apartment trades, holidays, weather, trade statistics, Bank of Korea series, statutes | $0.003–$0.005 |
+| [`korea-company-check`](skills/korea-company-check/SKILL.md) | Korean company lookup, registration status, DART filings in English, public contracts | $0.002–$0.50 |
+| [`1gateway-korea-data`](skills/1gateway-korea-data/SKILL.md) | Starter pack: Korean apartments, holidays and companies, plus documents and web pages | $0.002–$0.01 |
+<!-- skills:end -->
 
 ```bash
 npx skills add code0xff/1gateway-examples                       # pick skills and agents interactively
 npx skills add code0xff/1gateway-examples --skill base-token-risk
 ```
 
-Each `skills/<name>/` folder is also a ClawHub/OpenClaw skill (`SKILL.md` with `metadata.openclaw`).
+Each `skills/<name>/` folder is also a ClawHub/OpenClaw skill (`SKILL.md` with `metadata.openclaw`). The files are generated:
+edit [`scripts/skills-data.mjs`](scripts/skills-data.mjs), then run `npm run skills`. `npm run skills:check` fails when a price or
+parameter in them no longer matches the live API.
 
 ## Pay from your own code
 
