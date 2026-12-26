@@ -141,7 +141,7 @@ const payFetch = wrapFetchWithPaymentFromConfig(fetch, {
   schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(privateKeyToAccount(process.env.PRIVATE_KEY as `0x${string}`)) }],
   spendControls: { maxAmountPerPayment: "$0.01" },
 });
-const res = await payFetch("https://1gateway.dev/v1/calendar/holidays?year=2026");
+const res = await payFetch("https://1gateway.dev/v1/calendar/holidays?year=2026&country=KR");
 console.log(await res.json());
 ```
 
@@ -177,7 +177,7 @@ Prices checked against live 402 quotes and `openapi.json` on 2026-12-14, USDC pe
 | `/v1/realestate/apartment-trades/summary` | Korea apartment price summary for a district-month (count, median/avg price and price per m²) | $0.005 |
 | `/v1/macro/ecos` | Bank of Korea ECOS statistics (BOK-authored series only) with attribution | $0.005 |
 | `/v1/weather/forecast` | Korea short-term weather forecast (KMA) by latitude/longitude | $0.005 |
-| `/v1/calendar/holidays` | Public holidays for a year, English names: Korea (KASI) by default, or `country=US`, `GB`, `DE`, `FR`, `JP` | $0.003 |
+| `/v1/calendar/holidays` | Public holidays for a year, English names: `country=KR` (KASI), `US`, `GB`, `DE`, `FR` or `JP` | $0.003 |
 | `/v1/trade/exports/10day` | Korea 10-day export flash (Korea Customs): totals, YoY, top items and markets | $0.005 |
 | `/v1/trade/hs` | Korea monthly exports/imports by HS code (Korea Customs), English HS descriptions, YoY | $0.005 |
 | `/v1/trade/pulse` | Korea Trade Pulse: latest export flash, 12-month trend and semiconductor detail in one call | $0.005 |

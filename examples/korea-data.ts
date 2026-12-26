@@ -15,7 +15,7 @@ async function call(label: string, path: string) {
 }
 
 // Public holidays (KASI) for a year
-await call("Korea public holidays 2026", "/v1/calendar/holidays?year=2026");
+await call("Korea public holidays 2026", "/v1/calendar/holidays?year=2026&country=KR");
 // Apartment sale transactions (MOLIT): region = 5-digit LAWD_CD (11680 = Gangnam-gu, Seoul), month = YYYYMM
 await call("Gangnam-gu apartment trades", "/v1/realestate/apartment-trades?region=11680&month=202609");
 // Short-term weather forecast (KMA) by coordinates

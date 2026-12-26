@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.2.2"
+  version: "1.2.3"
   openclaw:
     emoji: "🇰🇷"
     homepage: https://1gateway.dev
@@ -31,7 +31,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 |---|---|---|
 | Each apartment sale in a district and month | `/v1/realestate/apartment-trades` | $0.005 |
 | Count, median and average price | `/v1/realestate/apartment-trades/summary` | $0.005 |
-| Public holidays of a year: Korea by default, or US, GB, DE, FR, JP | `/v1/calendar/holidays` | $0.003 |
+| Public holidays of a year: KR, US, GB, DE, FR or JP | `/v1/calendar/holidays` | $0.003 |
 | Official short-term forecast for a place in Korea | `/v1/weather/forecast` | $0.005 |
 | Export headline, 12-month trend and semiconductors | `/v1/trade/pulse` | $0.005 |
 | The 10-day export release | `/v1/trade/exports/10day` | $0.005 |
@@ -48,7 +48,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 ## How to pay
 
 These calls spend real money. Tell the user the price and get their approval before the first paid call, and stop at the
-budget they set. Seeing the price is free: `curl -i "https://1gateway.dev/v1/calendar/holidays?year=2026"` answers
+budget they set. Seeing the price is free: `curl -i "https://1gateway.dev/v1/calendar/holidays?year=2026&country=KR"` answers
 `402` with the quote in the `PAYMENT-REQUIRED` header.
 
 Use whichever of these the user already has:
@@ -70,7 +70,7 @@ const payFetch = wrapFetchWithPaymentFromConfig(fetch, {
   schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(privateKeyToAccount(process.env.X402_WALLET_KEY as `0x${string}`)) }],
   spendControls: { maxAmountPerPayment: "$0.003" }, // refuse anything pricier than expected
 });
-const res = await payFetch("https://1gateway.dev/v1/calendar/holidays?year=2026");
+const res = await payFetch("https://1gateway.dev/v1/calendar/holidays?year=2026&country=KR");
 console.log(await res.json());
 ```
 
@@ -103,10 +103,10 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/realestate/apartment-trades/
 `GET /v1/calendar/holidays`
 
 - `year` (required): Year YYYY (KR 2004–2100; other countries 2024–2099)
-- `country`: Country (default KR)
+- `country` (required): Country (GB = England and Wales)
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/calendar/holidays?year=2026" --max-amount 0.003
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/calendar/holidays?year=2026&country=KR" --max-amount 0.003
 ```
 
 ### Get a Korea short-term weather forecast by coordinates ($0.005)

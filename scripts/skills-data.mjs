@@ -315,13 +315,13 @@ const { markdown } = await res.json();
 - Compare the same season in different years, or vegetation changes will look like damage.`,
   },
   {
-    name: "korea-data", covers: "Apartment trades, holidays, weather, trade statistics, Bank of Korea series, statutes", emoji: "🇰🇷", version: "1.2.2", title: "Korean data", ex: "/v1/calendar/holidays",
+    name: "korea-data", covers: "Apartment trades, holidays, weather, trade statistics, Bank of Korea series, statutes", emoji: "🇰🇷", version: "1.2.3", title: "Korean data", ex: "/v1/calendar/holidays",
     description: "South Korean public data as clean English JSON through the remote 1gateway API, paid per call with x402 (USDC): apartment sale transactions and district price summaries (MOLIT), public holidays (KASI; also US, GB, DE, FR and JP), short-term weather forecasts (KMA), trade statistics (Korea Customs), Bank of Korea ECOS series and statute text. Remote, no install needed. Use when an agent needs Korean real estate, holiday, weather, trade, macro or legal data without a Korean API key.",
     tags: ["korea", "real-estate", "weather", "trade", "bank-of-korea"],
     routes: [
       ["/v1/realestate/apartment-trades", "Each apartment sale in a district and month"],
       ["/v1/realestate/apartment-trades/summary", "Count, median and average price"],
-      ["/v1/calendar/holidays", "Public holidays of a year: Korea by default, or US, GB, DE, FR, JP"],
+      ["/v1/calendar/holidays", "Public holidays of a year: KR, US, GB, DE, FR or JP"],
       ["/v1/weather/forecast", "Official short-term forecast for a place in Korea"],
       ["/v1/trade/pulse", "Export headline, 12-month trend and semiconductors"],
       ["/v1/trade/exports/10day", "The 10-day export release"],
@@ -356,13 +356,13 @@ const { markdown } = await res.json();
 - Only DART-registered companies have filings. A small private company may have a tax status and nothing else.`,
   },
   {
-    name: "1gateway-korea-data", covers: "Starter pack: Korean apartments, holidays and companies, plus documents and web pages", emoji: "🇰🇷", version: "1.2.2", title: "1gateway starter pack", ex: "/v1/kr/company/resolve",
+    name: "1gateway-korea-data", covers: "Starter pack: Korean apartments, holidays and companies, plus documents and web pages", emoji: "🇰🇷", version: "1.2.3", title: "1gateway starter pack", ex: "/v1/kr/company/resolve",
     description: "Use when an agent needs Korean data (apartment sale prices, public holidays of Korea and five other countries, Korean company lookup) or agent utilities (HWP/HWPX/PDF/DOCX to Markdown, clean web page reading, document extraction). A small mixed pack of the remote 1gateway API, paid per call in USDC via AgentCash or any x402 wallet: no signup, no API key, failed calls are not charged.",
     tags: ["korea", "agentcash", "x402", "real-estate", "hwp", "web-read"],
     routes: [
       ["/v1/realestate/apartment-trades", "Each apartment sale in a district and month"],
       ["/v1/realestate/apartment-trades/summary", "Count, median and average price"],
-      ["/v1/calendar/holidays", "Public holidays of a year: Korea by default, or US, GB, DE, FR, JP"],
+      ["/v1/calendar/holidays", "Public holidays of a year: KR, US, GB, DE, FR or JP"],
       ["/v1/kr/company/resolve", "Find a Korean company by name or number"],
       ["/v1/convert/markdown", "HWP, PDF, DOCX or web page to Markdown"],
       ["/v1/web/read", "A web page as clean text"],
