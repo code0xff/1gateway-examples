@@ -31,7 +31,7 @@ export const SKILLS = [
 - \`null\` means the page did not say, not zero or false.`,
   },
   {
-    name: "crypto-market-data", covers: "Prices, market pulse, funding across venues, Hyperliquid candles and depth, stablecoins", emoji: "📈", version: "1.0.1", title: "Crypto market data", ex: "/v1/crypto/price",
+    name: "crypto-market-data", covers: "Prices, market pulse, funding across venues, Hyperliquid candles and depth, stablecoins", emoji: "📈", version: "1.0.2", title: "Crypto market data", ex: "/v1/crypto/price",
     description: "Live crypto prices and perpetual-futures data through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent needs a BTC, ETH, SOL or token price, a market overview, funding rates across venues, Hyperliquid candles, order-book depth or slippage, or stablecoin supply and peg.",
     tags: ["crypto", "price", "hyperliquid", "funding-rate", "stablecoin"],
     routes: [

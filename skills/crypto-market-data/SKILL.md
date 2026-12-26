@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.1"
+  version: "1.0.2"
   openclaw:
     emoji: "📈"
     homepage: https://1gateway.dev
@@ -139,7 +139,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/crypto/hyperliquid/screener"
 - `interval`: Candle interval (default 1h)
 - `limit`: Number of candles, newest last (1-500, default 100)
 - `start`: Start time: ISO date/time or unix seconds/ms (default end - limit x interval)
-- `end`: End time: ISO date/time or unix seconds/ms (default now)
+- `end`: End time, exclusive: ISO date/time or unix seconds/ms (default now)
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/crypto/hyperliquid/candles?coin=ETH" --max-amount 0.002
