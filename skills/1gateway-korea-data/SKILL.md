@@ -1,11 +1,11 @@
 ---
 name: 1gateway-korea-data
-description: "Use when an agent needs Korean data (apartment sale prices, Korean public holidays, Korean company lookup) or agent utilities (HWP/HWPX/PDF/DOCX to Markdown, clean web page reading, document extraction). A small mixed pack of the remote 1gateway API, paid per call in USDC via AgentCash or any x402 wallet: no signup, no API key, failed calls are not charged."
+description: "Use when an agent needs Korean data (apartment sale prices, public holidays of Korea and five other countries, Korean company lookup) or agent utilities (HWP/HWPX/PDF/DOCX to Markdown, clean web page reading, document extraction). A small mixed pack of the remote 1gateway API, paid per call in USDC via AgentCash or any x402 wallet: no signup, no API key, failed calls are not charged."
 license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.2.1"
+  version: "1.2.2"
   openclaw:
     emoji: "🇰🇷"
     homepage: https://1gateway.dev
@@ -31,7 +31,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 |---|---|---|
 | Each apartment sale in a district and month | `/v1/realestate/apartment-trades` | $0.005 |
 | Count, median and average price | `/v1/realestate/apartment-trades/summary` | $0.005 |
-| Korean public holidays of a year | `/v1/calendar/holidays` | $0.003 |
+| Public holidays of a year: Korea by default, or US, GB, DE, FR, JP | `/v1/calendar/holidays` | $0.003 |
 | Find a Korean company by name or number | `/v1/kr/company/resolve` | $0.002 |
 | HWP, PDF, DOCX or web page to Markdown | `/v1/convert/markdown` | $0.003 to $0.01 |
 | A web page as clean text | `/v1/web/read` | $0.002 |
@@ -97,11 +97,12 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/realestate/apartment-trades?
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/realestate/apartment-trades/summary?region=11680&month=202609" --max-amount 0.005
 ```
 
-### List Korean public holidays for a year in English ($0.003)
+### List public holidays for a year: KR, US, GB, DE, FR, JP ($0.003)
 
 `GET /v1/calendar/holidays`
 
-- `year` (required): Year YYYY (2004–2100)
+- `year` (required): Year YYYY (KR 2004–2100; other countries 2024–2099)
+- `country`: Country (default KR)
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/calendar/holidays?year=2026" --max-amount 0.003

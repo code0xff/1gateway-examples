@@ -1,11 +1,11 @@
 ---
 name: korea-data
-description: "South Korean public data as clean English JSON through the remote 1gateway API, paid per call with x402 (USDC): apartment sale transactions and district price summaries (MOLIT), public holidays (KASI), short-term weather forecasts (KMA), trade statistics (Korea Customs), Bank of Korea ECOS series and statute text. Remote, no install needed. Use when an agent needs Korean real estate, holiday, weather, trade, macro or legal data without a Korean API key."
+description: "South Korean public data as clean English JSON through the remote 1gateway API, paid per call with x402 (USDC): apartment sale transactions and district price summaries (MOLIT), public holidays (KASI; also US, GB, DE, FR and JP), short-term weather forecasts (KMA), trade statistics (Korea Customs), Bank of Korea ECOS series and statute text. Remote, no install needed. Use when an agent needs Korean real estate, holiday, weather, trade, macro or legal data without a Korean API key."
 license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.2.1"
+  version: "1.2.2"
   openclaw:
     emoji: "🇰🇷"
     homepage: https://1gateway.dev
@@ -31,7 +31,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 |---|---|---|
 | Each apartment sale in a district and month | `/v1/realestate/apartment-trades` | $0.005 |
 | Count, median and average price | `/v1/realestate/apartment-trades/summary` | $0.005 |
-| Public holidays of a year | `/v1/calendar/holidays` | $0.003 |
+| Public holidays of a year: Korea by default, or US, GB, DE, FR, JP | `/v1/calendar/holidays` | $0.003 |
 | Official short-term forecast for a place in Korea | `/v1/weather/forecast` | $0.005 |
 | Export headline, 12-month trend and semiconductors | `/v1/trade/pulse` | $0.005 |
 | The 10-day export release | `/v1/trade/exports/10day` | $0.005 |
@@ -98,11 +98,12 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/realestate/apartment-trades?
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/realestate/apartment-trades/summary?region=11680&month=202609" --max-amount 0.005
 ```
 
-### List Korean public holidays for a year in English ($0.003)
+### List public holidays for a year: KR, US, GB, DE, FR, JP ($0.003)
 
 `GET /v1/calendar/holidays`
 
-- `year` (required): Year YYYY (2004–2100)
+- `year` (required): Year YYYY (KR 2004–2100; other countries 2024–2099)
+- `country`: Country (default KR)
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/calendar/holidays?year=2026" --max-amount 0.003
