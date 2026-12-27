@@ -156,7 +156,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/kr/filings/summary?rcept_no=
 - `category`: Comma list of goods, works, services, foreign (default all)
 - `min_amount`: Only awards of at least this many KRW
 - `limit`: Awards per page (default 50)
-- `offset`: Paging offset (from page.nextOffset)
+- `cursor`: nextCursor from the previous page
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/kr/company/procurement?business_number=1248100998" --max-amount 0.01

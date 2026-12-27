@@ -179,7 +179,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/macro/ecos?stat=722Y001&cycl
 - `mst`: 법령일련번호 (law serial number) from a previous answer
 - `article`: Single article number, e.g. 2 or 제2조
 - `limit`: Max articles when no article is given (default 30)
-- `offset`: Paging offset in the article list (from page.nextOffset); not with article
+- `cursor`: nextCursor from the previous page; not with article
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/kr/law?q=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95" --max-amount 0.005
