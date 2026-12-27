@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.1"
+  version: "1.0.2"
   openclaw:
     emoji: "🏢"
     homepage: https://1gateway.dev
@@ -79,7 +79,7 @@ console.log(await res.json());
 - `ticker`: U.S. ticker (AAPL, BRK.B); give ticker or cik
 - `cik`: SEC Central Index Key (e.g. 320193); give ticker or cik
 - `form`: Only these form types, comma-separated (10-K, 10-Q, 8-K, DEF 14A, S-1, 4, 13F-HR…)
-- `since`: Only filings on or after this date (YYYY-MM-DD)
+- `start`: Only filings on or after this date (YYYY-MM-DD)
 - `limit`: Max filings (default 20)
 - `mode`: filings (default); events: 8-K events (without ticker/cik, the newest 8-Ks across EDGAR); financials: key figures and ratios from XBRL (ticker or cik required)
 - `items`: Keep only 8-Ks with these item codes, comma-separated (1.01, 2.02, 5.02, 7.01, 8.01…); other forms unaffected

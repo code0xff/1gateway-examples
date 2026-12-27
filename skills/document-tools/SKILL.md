@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.1"
+  version: "1.0.2"
   openclaw:
     emoji: "🗂️"
     homepage: https://1gateway.dev
@@ -112,7 +112,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/docs/extract?url=https%3A%2F
 `GET /v1/render/pdf`, or `POST` with JSON
 
 - `url`: Public http(s) page to render (GET). For html/markdown use POST JSON.
-- `format`: Page size (default A4)
+- `page_size`: Page size (default A4)
 - `landscape`: true = landscape
 - `margin_mm`: Page margin in mm (default 12)
 - `markdown`: Markdown to render (MCP argument or POST JSON; alternative to url/html)

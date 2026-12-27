@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.1"
+  version: "1.0.2"
   openclaw:
     emoji: "⚙️"
     homepage: https://1gateway.dev
@@ -165,7 +165,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/agent/memory/search?q=what%2
 
 - `payload` (required): Text in a query string, or any JSON value in a POST body; max 16 KB as JSON
 - `queue`: Queue name, 1-64 chars of A-Z a-z 0-9 . _ : - (default "default"), private to the paying wallet
-- `delay`: Seconds before the message can be claimed, 0-86400 (default 0)
+- `delay_seconds`: Seconds before the message can be claimed, 0-86400 (default 0)
 - `ttl_days`: Days to keep the message if nobody acks it, 1-30 (default 7)
 
 ```bash
@@ -177,7 +177,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/agent/queue/push" -m POST -H
 `GET /v1/agent/queue/claim`
 
 - `queue`: Queue name, 1-64 chars of A-Z a-z 0-9 . _ : - (default "default"), private to the paying wallet
-- `lease`: Seconds the claim lasts, 10-3600 (default 300); unacked messages return to the queue after it
+- `lease_seconds`: Seconds the claim lasts, 10-3600 (default 300); unacked messages return to the queue after it
 - `ack`: Receipt of a job you finished: acked first, then the next job is claimed (one paid call)
 - `dead`: true = claim a dead-lettered message (failed 5 claims) instead; ack discards it, nack requeues it
 

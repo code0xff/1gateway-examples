@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.2"
+  version: "1.0.3"
   openclaw:
     emoji: "📈"
     homepage: https://1gateway.dev
@@ -150,7 +150,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/crypto/hyperliquid/candles?c
 `GET /v1/crypto/hyperliquid/orderbook`
 
 - `coin` (required): Hyperliquid perp symbol (BTC, ETH, kPEPE) or HIP-3 dex:COIN (xyz:TSLA). Not listed or delisted: 400 before payment (not charged)
-- `sizes_usd`: 1-5 comma-separated order notionals in USD, 10 to 50,000,000 (default 1000,10000,100000)
+- `amounts_usd`: 1-5 comma-separated order notionals in USD, 10 to 50,000,000 (default 1000,10000,100000)
 - `levels`: Book levels per side to return (0-20, default 10)
 
 ```bash

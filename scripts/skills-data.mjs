@@ -31,7 +31,7 @@ export const SKILLS = [
 - \`null\` means the page did not say, not zero or false.`,
   },
   {
-    name: "crypto-market-data", covers: "Prices, market pulse, funding across venues, Hyperliquid candles and depth, stablecoins", emoji: "📈", version: "1.0.2", title: "Crypto market data", ex: "/v1/crypto/price",
+    name: "crypto-market-data", covers: "Prices, market pulse, funding across venues, Hyperliquid candles and depth, stablecoins", emoji: "📈", version: "1.0.3", title: "Crypto market data", ex: "/v1/crypto/price",
     description: "Live crypto prices and perpetual-futures data through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent needs a BTC, ETH, SOL or token price, a market overview, funding rates across venues, Hyperliquid candles, order-book depth or slippage, or stablecoin supply and peg.",
     tags: ["crypto", "price", "hyperliquid", "funding-rate", "stablecoin"],
     routes: [
@@ -51,7 +51,7 @@ export const SKILLS = [
 - This is market data, not advice. The skill never places an order.`,
   },
   {
-    name: "wallet-and-transaction-lookup", covers: "Balances, transactions explained, counterparties, gas and ENS on Base, Ethereum, Arbitrum, Monad and Solana", emoji: "👛", version: "1.0.1", title: "Wallet and transaction lookup", ex: "/v1/onchain/balances",
+    name: "wallet-and-transaction-lookup", covers: "Balances, transactions explained, counterparties, gas and ENS on Base, Ethereum, Arbitrum, Monad and Solana", emoji: "👛", version: "1.0.2", title: "Wallet and transaction lookup", ex: "/v1/onchain/balances",
     description: "Look up wallets and transactions on Base, Ethereum, Arbitrum, Monad and Solana through the remote 1gateway API, paid per call with x402 (USDC), no RPC node or API key. Use when an agent needs token balances, a transaction's status or a plain-English explanation of it, gas costs, an ENS name, or the counterparties of a wallet.",
     tags: ["wallet", "balances", "transaction", "solana", "base"],
     routes: [
@@ -104,7 +104,7 @@ export const SKILLS = [
 - These are signals with evidence, not financial advice.`,
   },
   {
-    name: "us-company-research", covers: "SEC filings, insider trades, 13F holdings, company intelligence, federal rules", emoji: "🏢", version: "1.0.1", title: "U.S. company research", ex: "/v1/filings/us",
+    name: "us-company-research", covers: "SEC filings, insider trades, 13F holdings, company intelligence, federal rules", emoji: "🏢", version: "1.0.2", title: "U.S. company research", ex: "/v1/filings/us",
     description: "Research U.S.-listed companies from official SEC data through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent needs 10-K, 10-Q or 8-K filings, insider buys and sells, a fund's 13F holdings, company financials with risk signals, or new federal rules and notices.",
     tags: ["sec", "edgar", "filings", "insider-trading", "13f"],
     routes: [
@@ -155,7 +155,7 @@ export const SKILLS = [
 - Upgrade to the listed fixed version, not blindly to the latest one.`,
   },
   {
-    name: "document-tools", covers: "PDF, DOCX and web page to Markdown, OCR, key facts as JSON, PDF and PNG rendering, screenshots", emoji: "🗂️", version: "1.0.1", title: "Document tools", ex: "/v1/convert/markdown",
+    name: "document-tools", covers: "PDF, DOCX and web page to Markdown, OCR, key facts as JSON, PDF and PNG rendering, screenshots", emoji: "🗂️", version: "1.0.2", title: "Document tools", ex: "/v1/convert/markdown",
     description: "Convert, read and create documents through the remote 1gateway API, paid per call with x402 (USDC), nothing to install. Use when an agent must turn a PDF, DOCX or web page into Markdown, read a scan or photo with OCR, get a document's key facts as JSON, make a PDF or PNG from Markdown or HTML, or take a website screenshot.",
     tags: ["pdf", "markdown", "ocr", "docx", "screenshot"],
     routes: [
@@ -221,7 +221,7 @@ const { markdown } = await res.json();
 - Prompts are screened for safety. Tell people when an image or a voice was made by AI.`,
   },
   {
-    name: "agent-run-and-storage", covers: "Isolated code runs, files and pages, key-value data, semantic memory, work queue", emoji: "⚙️", version: "1.0.1", title: "Run code and keep state", ex: "/v1/agent/run",
+    name: "agent-run-and-storage", covers: "Isolated code runs, files and pages, key-value data, semantic memory, work queue", emoji: "⚙️", version: "1.0.2", title: "Run code and keep state", ex: "/v1/agent/run",
     description: "Give an agent a code sandbox and storage without any cloud account, through the remote 1gateway API, paid per call with x402 (USDC). Use when an agent must run Python, JavaScript or TypeScript in isolation, store a file and share a link, publish an HTML page, remember notes between runs, or split work across agents with a queue.",
     tags: ["sandbox", "code-execution", "file-storage", "agent-memory", "queue"],
     routes: [
@@ -244,7 +244,7 @@ const { markdown } = await res.json();
 - A public file or page can be opened by anyone with the link. Ask the user before publishing their content.`,
   },
   {
-    name: "agent-email-and-approval", covers: "Email inbox and sending, human approval, timers, webhook inbox", emoji: "✉️", version: "1.0.1", title: "Email, approvals and callbacks", ex: "/v1/agent/inbox",
+    name: "agent-email-and-approval", covers: "Email inbox and sending, human approval, timers, webhook inbox", emoji: "✉️", version: "1.0.2", title: "Email, approvals and callbacks", ex: "/v1/agent/inbox",
     description: "Let an agent receive and send email, ask a person for approval, and get called back later, through the remote 1gateway API, paid per call with x402 (USDC), no mail server or account. Use when an agent needs its own email address, must email a report, wants a human yes/no before acting, or needs a timer, a schedule or a public webhook URL.",
     tags: ["email", "human-in-the-loop", "approval", "webhook", "scheduler"],
     routes: [

@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.1"
+  version: "1.0.2"
   openclaw:
     emoji: "👛"
     homepage: https://1gateway.dev
@@ -111,21 +111,21 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/tx/explain?tx=0xffbd
 
 `GET /v1/onchain/tx/receipt`
 
-- `hash` (required): Transaction hash on the chosen chain (0x + 64 hex). Unknown or not yet mined → 404 (not charged)
+- `tx` (required): Transaction hash on the chosen chain (0x + 64 hex). Unknown or not yet mined → 404 (not charged)
 - `chain`: EVM chain (default base)
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/tx/receipt?hash=0x284f8abed91b5631ee28bdb1ccfe78374e18c480cb2ab25f28e3bfac5210fe0b" --max-amount 0.005
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/tx/receipt?tx=0x284f8abed91b5631ee28bdb1ccfe78374e18c480cb2ab25f28e3bfac5210fe0b" --max-amount 0.005
 ```
 
 ### Get a Solana transaction status with balance changes ($0.005)
 
 `GET /v1/onchain/solana/tx`
 
-- `signature` (required): Transaction signature on Solana mainnet (base58, 64 bytes). Unknown or not yet confirmed → 404 (not charged)
+- `tx` (required): Transaction signature on Solana mainnet (base58, 64 bytes). Unknown or not yet confirmed → 404 (not charged)
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/tx?signature=5Xg1wCobkM4jAJNHE6t7B1amt4ch5wq5GrxuhQXXgoAkUPUAjVMC9tQFCvp1awUGfrqZY9L9sLdPieJ97DcDjXtC" --max-amount 0.005
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/tx?tx=5Xg1wCobkM4jAJNHE6t7B1amt4ch5wq5GrxuhQXXgoAkUPUAjVMC9tQFCvp1awUGfrqZY9L9sLdPieJ97DcDjXtC" --max-amount 0.005
 ```
 
 ### Find a wallet's counterparties and first funder on EVM chains ($0.01)

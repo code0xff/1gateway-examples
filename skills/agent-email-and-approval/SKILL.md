@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.1"
+  version: "1.0.2"
   openclaw:
     emoji: "✉️"
     homepage: https://1gateway.dev
@@ -79,7 +79,7 @@ console.log(await res.json());
 
 `GET /v1/agent/inbox`
 
-- `days`: How long the address lives: 1 (default, $0.01), 7 ($0.03) or 30 days ($0.1; $1 with name)
+- `ttl_days`: How long the address lives: 1 (default, $0.01), 7 ($0.03) or 30 days ($0.1; $1 with name)
 - `name`: Optional chosen address name (30-day inbox, $1): 5-30 lowercase letters, digits, single . or -. Role names (support, billing…) and brand names are refused. The name stays with the paying wallet after expiry
 
 ```bash
