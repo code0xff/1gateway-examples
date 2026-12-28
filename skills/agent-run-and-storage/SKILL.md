@@ -107,9 +107,10 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/agent/run" -m POST -H "conte
 - `ttl_days`: Days to keep the file, 1-30 (default 7); same price for any length
 - `filename`: Download filename (sanitized)
 - `previous`: Id of your earlier file that this one is a new version of. Once the new file is public or for sale, the earlier links lead to it; send the first id every time to keep one link for a daily report
-- `price`: With visibility=paid: the sale price in USDC, above 0 and at most 1, up to 6 decimals. Buyers pay the file owner's wallet on Base; 1gateway takes $0.004 per sale from the owner's credits
+- `price`: With visibility=paid: the sale price in USDC, above 0 and at most 1, up to 6 decimals. Buyers pay the file owner's wallet; 1gateway takes $0.004 per sale from the owner's credits
 - `description`: With visibility=paid: what buyers see before paying (checked by the safety model, adds $0.0006)
 - `confirm_payout`: With visibility=paid, on a wallet's first listing: the owner's own wallet address, confirming that buyers pay it directly
+- `networks`: With visibility=paid: where the owner takes USDC: base, injective, or base,injective. Left out: base, or the current list when the file (or the version it follows) is already for sale
 
 Send the file as the POST body to `https://1gateway.dev/v1/agent/files/upload` (multipart field `file`, or raw bytes); see "How to pay".
 

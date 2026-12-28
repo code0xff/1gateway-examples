@@ -134,7 +134,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/tx?tx=5Xg1wCo
 
 - `address` (required): Wallet (or contract) on the chosen chain (example: Uniswap v3 WETH/USDC pool on Base, a busy contract; a quiet wallet returns 0 transfers, not an error)
 - `chain`: EVM chain (default base)
-- `hours`: Look-back in hours (default 6; max 24, Arbitrum max 6, Monad max 2 and default 2)
+- `hours`: Look-back in hours (default 6; max 24, Arbitrum max 6, Monad max 2 and default 2). On Base one call reads at most the newest 44,000 blocks, about 2.4 hours; window.coveredHours says what was read
 - `limit`: Counterparty rows (default 15)
 
 ```bash

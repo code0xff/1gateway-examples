@@ -315,29 +315,23 @@ const { markdown } = await res.json();
 - Compare the same season in different years, or vegetation changes will look like damage.`,
   },
   {
-    name: "korea-data", covers: "Apartment trades, holidays, weather, trade statistics, Bank of Korea series, statutes", emoji: "🇰🇷", version: "1.2.3", title: "Korean data", ex: "/v1/calendar/holidays",
-    description: "South Korean public data as clean English JSON through the remote 1gateway API, paid per call with x402 (USDC): apartment sale transactions and district price summaries (MOLIT), public holidays (KASI; also US, GB, DE, FR and JP), short-term weather forecasts (KMA), trade statistics (Korea Customs), Bank of Korea ECOS series and statute text. Remote, no install needed. Use when an agent needs Korean real estate, holiday, weather, trade, macro or legal data without a Korean API key.",
-    tags: ["korea", "real-estate", "weather", "trade", "bank-of-korea"],
+    name: "korea-data", covers: "Trade by product code, Bank of Korea series, policy news, addresses", emoji: "🇰🇷", version: "1.3.0", title: "Korean data", ex: "/v1/macro/ecos",
+    description: "South Korean public data as clean English JSON through the remote 1gateway API, paid per call with x402 (USDC): exports and imports by product code (Korea Customs), Bank of Korea ECOS series, government policy news and official addresses. Remote, no install needed. Use when an agent needs Korean trade, macro, policy or address data without a Korean API key.",
+    tags: ["korea", "trade", "bank-of-korea", "policy", "address"],
     routes: [
-      ["/v1/realestate/apartment-trades", "Each apartment sale in a district and month"],
-      ["/v1/realestate/apartment-trades/summary", "Count, median and average price"],
-      ["/v1/calendar/holidays", "Public holidays of a year: KR, US, GB, DE, FR or JP"],
-      ["/v1/weather/forecast", "Official short-term forecast for a place in Korea"],
-      ["/v1/trade/pulse", "Export headline, 12-month trend and semiconductors"],
-      ["/v1/trade/exports/10day", "The 10-day export release"],
       ["/v1/trade/hs", "Exports and imports by product code"],
       ["/v1/macro/ecos", "A Bank of Korea statistics series"],
-      ["/v1/kr/law", "The text of a Korean law"],
+      ["/v1/kr/policy/latest", "Recent government policy news"],
+      ["/v1/kr/address", "The official form of a Korean address"],
     ],
     body: `## Good to know
 
-- Apartment data uses 5-digit district codes: 11680 Gangnam-gu, 11110 Jongno-gu, 41135 Bundang-gu.
 - A period with no data returns 404 and is not charged.
-- The sources are Korean government services that sometimes respond slowly or not at all. Such a call is not charged; try later.`,
+- The sources are Korean government services that sometimes respond slowly or not at all. Such a call is not charged.`,
   },
   {
-    name: "korea-company-check", covers: "Korean company lookup, registration status, DART filings in English, public contracts", emoji: "🏭", version: "1.0.1", title: "Korean company check", ex: "/v1/kr/company/resolve",
-    description: "Identify and check South Korean companies in English through the remote 1gateway API, paid per call with x402 (USDC), no Korean account or API key. Use when an agent vets a Korean supplier, partner or issuer: find a company by name or number, confirm its business registration is active, read DART filings with English summaries, and see public contracts it won.",
+    name: "korea-company-check", covers: "Korean company lookup, registration status, DART filings in English", emoji: "🏭", version: "1.0.2", title: "Korean company check", ex: "/v1/kr/company/resolve",
+    description: "Identify and check South Korean companies in English through the remote 1gateway API, paid per call with x402 (USDC), no Korean account or API key. Use when an agent vets a Korean supplier, partner or issuer: find a company by name or number, confirm its business registration is active, read DART filings with English summaries, and check a supplier in one call.",
     tags: ["korea", "kyb", "dart", "company-data", "supplier-check"],
     routes: [
       ["/v1/kr/company/resolve", "Find the company first: name, business number or stock code"],
@@ -346,7 +340,6 @@ const { markdown } = await res.json();
       ["/v1/kr/company", "DART registry profile"],
       ["/v1/kr/filings", "Recent disclosures"],
       ["/v1/kr/filings/summary", "One disclosure explained in English"],
-      ["/v1/kr/company/procurement", "Public contracts it won"],
       ["/v1/kr/company/report", "A full due-diligence report"],
     ],
     body: `## Good to know
@@ -356,14 +349,13 @@ const { markdown } = await res.json();
 - Only DART-registered companies have filings. A small private company may have a tax status and nothing else.`,
   },
   {
-    name: "1gateway-korea-data", covers: "Starter pack: Korean apartments, holidays and companies, plus documents and web pages", emoji: "🇰🇷", version: "1.2.3", title: "1gateway starter pack", ex: "/v1/kr/company/resolve",
-    description: "Use when an agent needs Korean data (apartment sale prices, public holidays of Korea and five other countries, Korean company lookup) or agent utilities (HWP/HWPX/PDF/DOCX to Markdown, clean web page reading, document extraction). A small mixed pack of the remote 1gateway API, paid per call in USDC via AgentCash or any x402 wallet: no signup, no API key, failed calls are not charged.",
-    tags: ["korea", "agentcash", "x402", "real-estate", "hwp", "web-read"],
+    name: "1gateway-korea-data", covers: "Starter pack: Korean companies and trade, plus documents and web pages", emoji: "🇰🇷", version: "1.3.0", title: "1gateway starter pack", ex: "/v1/kr/company/resolve",
+    description: "Use when an agent needs Korean data (company lookup, business registration status, trade by product code) or agent utilities (HWP/HWPX/PDF/DOCX to Markdown, clean web page reading, document extraction). A small mixed pack of the remote 1gateway API, paid per call in USDC via AgentCash or any x402 wallet: no signup, no API key, failed calls are not charged.",
+    tags: ["korea", "agentcash", "x402", "trade", "hwp", "web-read"],
     routes: [
-      ["/v1/realestate/apartment-trades", "Each apartment sale in a district and month"],
-      ["/v1/realestate/apartment-trades/summary", "Count, median and average price"],
-      ["/v1/calendar/holidays", "Public holidays of a year: KR, US, GB, DE, FR or JP"],
       ["/v1/kr/company/resolve", "Find a Korean company by name or number"],
+      ["/v1/kr/business/status", "Is a business registration active, suspended or closed"],
+      ["/v1/trade/hs", "Korean exports and imports by product code"],
       ["/v1/convert/markdown", "HWP, PDF, DOCX or web page to Markdown"],
       ["/v1/web/read", "A web page as clean text"],
       ["/v1/docs/extract", "The key facts of a document as JSON"],
@@ -371,7 +363,6 @@ const { markdown } = await res.json();
     body: `## Good to know
 
 - For more Korean sources use the \`korea-data\` and \`korea-company-check\` skills; for documents, \`document-tools\`.
-- Apartment data uses 5-digit district codes: 11680 Gangnam-gu, 11110 Jongno-gu, 41135 Bundang-gu.
 - Sending a file uploads it to 1gateway. Ask the user before sending a confidential document or a private link.
 - ${UNTRUSTED}`,
   },

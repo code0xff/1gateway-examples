@@ -1,10 +1,10 @@
 /**
  * No wallet needed: call an endpoint without paying and read the price quote from the 402 response.
- *   npm run quote -- "/v1/calendar/holidays?year=2026&country=KR"
+ *   npm run quote -- "/v1/time/business-days?start=2026-12-22&days=5&country=US"
  */
 import { BASE_URL } from "./client";
 
-const path = process.argv[2] ?? "/v1/calendar/holidays?year=2026&country=KR";
+const path = process.argv[2] ?? "/v1/time/business-days?start=2026-12-22&days=5&country=US";
 const res = await fetch(BASE_URL + path);
 console.log("HTTP", res.status);
 const header = res.headers.get("payment-required");

@@ -1,11 +1,11 @@
 ---
 name: korea-company-check
-description: "Identify and check South Korean companies in English through the remote 1gateway API, paid per call with x402 (USDC), no Korean account or API key. Use when an agent vets a Korean supplier, partner or issuer: find a company by name or number, confirm its business registration is active, read DART filings with English summaries, and see public contracts it won."
+description: "Identify and check South Korean companies in English through the remote 1gateway API, paid per call with x402 (USDC), no Korean account or API key. Use when an agent vets a Korean supplier, partner or issuer: find a company by name or number, confirm its business registration is active, read DART filings with English summaries, and check a supplier in one call."
 license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.1"
+  version: "1.0.2"
   openclaw:
     emoji: "🏭"
     homepage: https://1gateway.dev
@@ -35,7 +35,6 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 | DART registry profile | `/v1/kr/company` | $0.005 |
 | Recent disclosures | `/v1/kr/filings` | $0.005 |
 | One disclosure explained in English | `/v1/kr/filings/summary` | $0.02 |
-| Public contracts it won | `/v1/kr/company/procurement` | $0.01 |
 | A full due-diligence report | `/v1/kr/company/report` | $0.50 |
 
 ## Good to know
@@ -143,23 +142,6 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/kr/filings?q=%EC%82%BC%EC%84
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/kr/filings/summary?rcept_no=20261030801383" --max-amount 0.02
-```
-
-### List public-procurement contracts a Korean company won ($0.01)
-
-`GET /v1/kr/company/procurement`
-
-- `id`: companyId from /v1/kr/company/resolve; give id or business_number
-- `business_number`: Business registration number; give id or business_number
-- `start`: First bid opening date (default: 90 days before end; range at most 92 days)
-- `end`: Last bid opening date (default: today)
-- `category`: Comma list of goods, works, services, foreign (default all)
-- `min_amount`: Only awards of at least this many KRW
-- `limit`: Awards per page (default 50)
-- `cursor`: nextCursor from the previous page
-
-```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/kr/company/procurement?business_number=1248100998" --max-amount 0.01
 ```
 
 ### Generate a Korean company due-diligence report in English ($0.50)

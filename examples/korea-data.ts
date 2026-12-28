@@ -14,11 +14,9 @@ async function call(label: string, path: string) {
   console.log(JSON.stringify(body, null, 2).slice(0, 1200));
 }
 
-// Public holidays (KASI) for a year
-await call("Korea public holidays 2026", "/v1/calendar/holidays?year=2026&country=KR");
-// Apartment sale transactions (MOLIT): region = 5-digit LAWD_CD (11680 = Gangnam-gu, Seoul), month = YYYYMM
-await call("Gangnam-gu apartment trades", "/v1/realestate/apartment-trades?region=11680&month=202609");
-// Short-term weather forecast (KMA) by coordinates
-await call("Seoul weather forecast", "/v1/weather/forecast?lat=37.5665&lon=126.978");
-// Trade pulse: latest export flash + monthly trade in one call
-await call("Korea trade pulse", "/v1/trade/pulse");
+// Exports and imports by product code (Korea Customs): HS 8542 = integrated circuits
+await call("Korea chip trade", "/v1/trade/hs?hs=8542");
+// Bank of Korea base rate, monthly
+await call("Bank of Korea base rate 2026", "/v1/macro/ecos?stat=722Y001&cycle=M&start=202601&end=202612&item=0101000");
+// Find a company by stock code (005930 = Samsung Electronics)
+await call("Company lookup", "/v1/kr/company/resolve?stock_code=005930");
