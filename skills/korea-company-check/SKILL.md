@@ -31,7 +31,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 |---|---|---|
 | Find the company first: name, business number or stock code | `/v1/kr/company/resolve` | $0.002 |
 | Is the registration active, suspended or closed | `/v1/kr/business/status` | $0.002 |
-| Identity, tax status, profile and contracts in one call | `/v1/kr/supplier/check` | $0.015 |
+| Identity, tax status, profile and sanctions in one call | `/v1/kr/supplier/check` | $0.015 |
 | DART registry profile | `/v1/kr/company` | $0.005 |
 | Recent disclosures | `/v1/kr/filings` | $0.005 |
 | One disclosure explained in English | `/v1/kr/filings/summary` | $0.02 |

@@ -336,7 +336,7 @@ const { markdown } = await res.json();
     routes: [
       ["/v1/kr/company/resolve", "Find the company first: name, business number or stock code"],
       ["/v1/kr/business/status", "Is the registration active, suspended or closed"],
-      ["/v1/kr/supplier/check", "Identity, tax status, profile and contracts in one call"],
+      ["/v1/kr/supplier/check", "Identity, tax status, profile and sanctions in one call"],
       ["/v1/kr/company", "DART registry profile"],
       ["/v1/kr/filings", "Recent disclosures"],
       ["/v1/kr/filings/summary", "One disclosure explained in English"],
