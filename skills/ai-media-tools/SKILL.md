@@ -76,8 +76,7 @@ console.log(await res.json());
 
 `GET /v1/ai/image`
 
-- `prompt` (required): What to draw (English works best). Sexual content, minors in suggestive scenes, real-person deepfakes and gore are refused (422, not charged)
-- `steps`: Diffusion steps (default 4; more = finer detail, slower)
+- `prompt` (required): What to draw, in English or Korean. Sexual content, minors in suggestive scenes, real-person deepfakes and gore are refused (422, not charged)
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/ai/image?prompt=isometric%20illustration%20of%20a%20tiny%20robot%20cafe%2C%20soft%20pastel%20colors" --max-amount 0.02
