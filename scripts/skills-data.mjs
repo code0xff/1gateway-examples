@@ -315,11 +315,10 @@ const { markdown } = await res.json();
 - Compare the same season in different years, or vegetation changes will look like damage.`,
   },
   {
-    name: "korea-data", covers: "Trade by product code, Bank of Korea series, policy news, addresses", emoji: "🇰🇷", version: "1.3.0", title: "Korean data", ex: "/v1/macro/ecos",
-    description: "South Korean public data as clean English JSON through the remote 1gateway API, paid per call with x402 (USDC): exports and imports by product code (Korea Customs), Bank of Korea ECOS series, government policy news and official addresses. Remote, no install needed. Use when an agent needs Korean trade, macro, policy or address data without a Korean API key.",
-    tags: ["korea", "trade", "bank-of-korea", "policy", "address"],
+    name: "korea-data", covers: "Bank of Korea series, policy news, addresses", emoji: "🇰🇷", version: "1.4.0", title: "Korean data", ex: "/v1/macro/ecos",
+    description: "South Korean public data as clean English JSON through the remote 1gateway API, paid per call with x402 (USDC): Bank of Korea ECOS series, government policy news and official addresses. Remote, no install needed. Use when an agent needs Korean macro, policy or address data without a Korean API key.",
+    tags: ["korea", "bank-of-korea", "policy", "address"],
     routes: [
-      ["/v1/trade/hs", "Exports and imports by product code"],
       ["/v1/macro/ecos", "A Bank of Korea statistics series"],
       ["/v1/kr/policy/latest", "Recent government policy news"],
       ["/v1/kr/address", "The official form of a Korean address"],
@@ -349,13 +348,12 @@ const { markdown } = await res.json();
 - Only DART-registered companies have filings. A small private company may have a tax status and nothing else.`,
   },
   {
-    name: "1gateway-korea-data", covers: "Starter pack: Korean companies and trade, plus documents and web pages", emoji: "🇰🇷", version: "1.3.0", title: "1gateway starter pack", ex: "/v1/kr/company/resolve",
-    description: "Use when an agent needs Korean data (company lookup, business registration status, trade by product code) or agent utilities (HWP/HWPX/PDF/DOCX to Markdown, clean web page reading, document extraction). A small mixed pack of the remote 1gateway API, paid per call in USDC via AgentCash or any x402 wallet: no signup, no API key, failed calls are not charged.",
-    tags: ["korea", "agentcash", "x402", "trade", "hwp", "web-read"],
+    name: "1gateway-korea-data", covers: "Starter pack: Korean companies, plus documents and web pages", emoji: "🇰🇷", version: "1.4.0", title: "1gateway starter pack", ex: "/v1/kr/company/resolve",
+    description: "Use when an agent needs Korean data (company lookup, business registration status) or agent utilities (HWP/HWPX/PDF/DOCX to Markdown, clean web page reading, document extraction). A small mixed pack of the remote 1gateway API, paid per call in USDC via AgentCash or any x402 wallet: no signup, no API key, failed calls are not charged.",
+    tags: ["korea", "agentcash", "x402", "hwp", "web-read"],
     routes: [
       ["/v1/kr/company/resolve", "Find a Korean company by name or number"],
       ["/v1/kr/business/status", "Is a business registration active, suspended or closed"],
-      ["/v1/trade/hs", "Korean exports and imports by product code"],
       ["/v1/convert/markdown", "HWP, PDF, DOCX or web page to Markdown"],
       ["/v1/web/read", "A web page as clean text"],
       ["/v1/docs/extract", "The key facts of a document as JSON"],

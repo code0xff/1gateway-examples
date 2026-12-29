@@ -1,11 +1,11 @@
 ---
 name: 1gateway-korea-data
-description: "Use when an agent needs Korean data (company lookup, business registration status, trade by product code) or agent utilities (HWP/HWPX/PDF/DOCX to Markdown, clean web page reading, document extraction). A small mixed pack of the remote 1gateway API, paid per call in USDC via AgentCash or any x402 wallet: no signup, no API key, failed calls are not charged."
+description: "Use when an agent needs Korean data (company lookup, business registration status) or agent utilities (HWP/HWPX/PDF/DOCX to Markdown, clean web page reading, document extraction). A small mixed pack of the remote 1gateway API, paid per call in USDC via AgentCash or any x402 wallet: no signup, no API key, failed calls are not charged."
 license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.3.0"
+  version: "1.4.0"
   openclaw:
     emoji: "🇰🇷"
     homepage: https://1gateway.dev
@@ -15,7 +15,7 @@ metadata:
       - name: X402_WALLET_KEY
         required: false
         description: "Only for the optional @x402/fetch snippet: private key of a low-balance Base wallet with USDC. The other ways to pay do not need it."
-  tags: ["korea","agentcash","x402","trade","hwp","web-read"]
+  tags: ["korea","agentcash","x402","hwp","web-read"]
 ---
 
 <!-- Generated file: see github.com/code0xff/1gateway-examples -->
@@ -31,7 +31,6 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 |---|---|---|
 | Find a Korean company by name or number | `/v1/kr/company/resolve` | $0.002 |
 | Is a business registration active, suspended or closed | `/v1/kr/business/status` | $0.002 |
-| Korean exports and imports by product code | `/v1/trade/hs` | $0.005 |
 | HWP, PDF, DOCX or web page to Markdown | `/v1/convert/markdown` | $0.003 to $0.01 |
 | A web page as clean text | `/v1/web/read` | $0.002 |
 | The key facts of a document as JSON | `/v1/docs/extract` | $0.01 |
@@ -94,19 +93,6 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/kr/company/resolve?q=%EC%82%
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/kr/business/status?business_number=1248100998" --max-amount 0.002
-```
-
-### Fetch Korea monthly exports and imports by HS code ($0.005)
-
-`GET /v1/trade/hs`
-
-- `hs` (required): HS code prefix, 2-10 digits (e.g. 8542 integrated circuits, 870323 passenger cars)
-- `month`: Month YYYYMM (default: latest finalized month)
-- `limit`: Max 10-digit lines returned (1-100, default 20)
-- `sort`: Line order (default exports)
-
-```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/trade/hs?hs=8542" --max-amount 0.005
 ```
 
 ### Convert HWP, HWPX, PDF, DOCX or a web page to Markdown ($0.003 to $0.01)

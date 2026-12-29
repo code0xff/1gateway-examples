@@ -14,8 +14,6 @@ async function call(label: string, path: string) {
   console.log(JSON.stringify(body, null, 2).slice(0, 1200));
 }
 
-// Exports and imports by product code (Korea Customs): HS 8542 = integrated circuits
-await call("Korea chip trade", "/v1/trade/hs?hs=8542");
 // Bank of Korea base rate, monthly
 await call("Bank of Korea base rate 2026", "/v1/macro/ecos?stat=722Y001&cycle=M&start=202601&end=202612&item=0101000");
 // Find a company by stock code (005930 = Samsung Electronics)

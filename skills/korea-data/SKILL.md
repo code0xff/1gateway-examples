@@ -1,11 +1,11 @@
 ---
 name: korea-data
-description: "South Korean public data as clean English JSON through the remote 1gateway API, paid per call with x402 (USDC): exports and imports by product code (Korea Customs), Bank of Korea ECOS series, government policy news and official addresses. Remote, no install needed. Use when an agent needs Korean trade, macro, policy or address data without a Korean API key."
+description: "South Korean public data as clean English JSON through the remote 1gateway API, paid per call with x402 (USDC): Bank of Korea ECOS series, government policy news and official addresses. Remote, no install needed. Use when an agent needs Korean macro, policy or address data without a Korean API key."
 license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.3.0"
+  version: "1.4.0"
   openclaw:
     emoji: "🇰🇷"
     homepage: https://1gateway.dev
@@ -15,7 +15,7 @@ metadata:
       - name: X402_WALLET_KEY
         required: false
         description: "Only for the optional @x402/fetch snippet: private key of a low-balance Base wallet with USDC. The other ways to pay do not need it."
-  tags: ["korea","trade","bank-of-korea","policy","address"]
+  tags: ["korea","bank-of-korea","policy","address"]
 ---
 
 <!-- Generated file: see github.com/code0xff/1gateway-examples -->
@@ -29,7 +29,6 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 
 | When | Route | Price (USDC) |
 |---|---|---|
-| Exports and imports by product code | `/v1/trade/hs` | $0.005 |
 | A Bank of Korea statistics series | `/v1/macro/ecos` | $0.005 |
 | Recent government policy news | `/v1/kr/policy/latest` | $0.005 |
 | The official form of a Korean address | `/v1/kr/address` | $0.002 |
@@ -69,19 +68,6 @@ console.log(await res.json());
 ```
 
 ## Calls
-
-### Fetch Korea monthly exports and imports by HS code ($0.005)
-
-`GET /v1/trade/hs`
-
-- `hs` (required): HS code prefix, 2-10 digits (e.g. 8542 integrated circuits, 870323 passenger cars)
-- `month`: Month YYYYMM (default: latest finalized month)
-- `limit`: Max 10-digit lines returned (1-100, default 20)
-- `sort`: Line order (default exports)
-
-```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/trade/hs?hs=8542" --max-amount 0.005
-```
 
 ### Fetch a Bank of Korea ECOS statistics series ($0.005)
 

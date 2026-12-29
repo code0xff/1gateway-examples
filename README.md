@@ -104,9 +104,9 @@ hosted API and pay for it (AgentCash, Coinbase Wallet MCP, prepaid 1gateway cred
 | [`weather-fx-and-time`](skills/weather-fx-and-time/SKILL.md) | World weather, ECB exchange rates, time zones, meeting times, business days | $0.002–$0.003 |
 | [`website-and-domain-check`](skills/website-and-domain-check/SKILL.md) | Uptime, security and SEO audit, DNS and domain age, metadata, email address check | $0.002–$0.01 |
 | [`satellite-imagery`](skills/satellite-imagery/SKILL.md) | Recent Sentinel-2 images, before and after, vegetation trend | $0.01–$0.02 |
-| [`korea-data`](skills/korea-data/SKILL.md) | Trade by product code, Bank of Korea series, policy news, addresses | $0.002–$0.005 |
+| [`korea-data`](skills/korea-data/SKILL.md) | Bank of Korea series, policy news, addresses | $0.002–$0.005 |
 | [`korea-company-check`](skills/korea-company-check/SKILL.md) | Korean company lookup, registration status, DART filings in English | $0.002–$0.50 |
-| [`1gateway-korea-data`](skills/1gateway-korea-data/SKILL.md) | Starter pack: Korean companies and trade, plus documents and web pages | $0.002–$0.01 |
+| [`1gateway-korea-data`](skills/1gateway-korea-data/SKILL.md) | Starter pack: Korean companies, plus documents and web pages | $0.002–$0.01 |
 <!-- skills:end -->
 
 ```bash
@@ -152,7 +152,7 @@ console.log(await res.json());
 | [`examples/quote.ts`](examples/quote.ts) | Unpaid call, decodes the 402 price quote (no wallet) |
 | [`examples/wallet.ts`](examples/wallet.ts) | `npm run wallet`: creates a local wallet in `.env` or shows the existing one, with its Base USDC balance. Never prints the key |
 | [`examples/crypto/`](examples/crypto/) | pulse-brief, funding-scout, token-vet: each with `--dry` and a total spend cap |
-| [`examples/korea-data.ts`](examples/korea-data.ts) | Korean chip exports, Bank of Korea base rate, company lookup |
+| [`examples/korea-data.ts`](examples/korea-data.ts) | Bank of Korea base rate, company lookup |
 | [`examples/hwp-to-markdown.ts`](examples/hwp-to-markdown.ts) | HWP/HWPX (Hancom) file or URL → Markdown |
 | [`examples/time-and-satellite.ts`](examples/time-and-satellite.ts) | Time-zone work-hours overlap, business days (KR/US/…), Sentinel-2 satellite compare & trend |
 | [`examples/trading-data.ts`](examples/trading-data.ts) | Hyperliquid funding history & extremes/OI movers, batch Base/Solana DEX prices with price impact (older; [funding-scout](examples/crypto/funding-scout/README.md) is the guided version) |
@@ -174,7 +174,6 @@ Prices checked against live 402 quotes and `openapi.json` on 2026-12-14, USDC pe
 | Path | What | Price |
 |---|---|---|
 | `/v1/macro/ecos` | Bank of Korea ECOS statistics (BOK-authored series only) with attribution | $0.005 |
-| `/v1/trade/hs` | Korea monthly exports/imports by HS code (Korea Customs), English HS descriptions, YoY | $0.005 |
 | `/v1/web/metadata` | URL metadata / link preview: title, description, Open Graph, Twitter card, icons, feeds, JSON-LD | $0.002 |
 | `/v1/domain/lookup` | Domain lookup: DNS records, mail provider, SPF/DMARC, RDAP registrar, creation/expiry dates | $0.005 |
 | `/v1/fx/rates` | FX reference rates (ECB): 30 currencies incl. KRW, any base, conversion, last 90 days | $0.002 |
