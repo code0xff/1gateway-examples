@@ -42,7 +42,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 ## How to pay
 
 These calls spend real money. Tell the user the price and get their approval before the first paid call, and stop at the
-budget they set. Seeing the price is free: `curl -i "https://1gateway.dev/v1/onchain/solana/token-risk?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"` answers
+budget they set. Seeing the price is free: `curl -i "https://1gateway.dev/v1/onchain/solana/token-risk?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"` answers
 `402` with the quote in the `PAYMENT-REQUIRED` header.
 
 Use whichever of these the user already has:
@@ -64,7 +64,7 @@ const payFetch = wrapFetchWithPaymentFromConfig(fetch, {
   schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(privateKeyToAccount(process.env.X402_WALLET_KEY as `0x${string}`)) }],
   spendControls: { maxAmountPerPayment: "$0.01" }, // refuse anything pricier than expected
 });
-const res = await payFetch("https://1gateway.dev/v1/onchain/solana/token-risk?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v");
+const res = await payFetch("https://1gateway.dev/v1/onchain/solana/token-risk?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN");
 console.log(await res.json());
 ```
 
@@ -74,10 +74,10 @@ console.log(await res.json());
 
 `GET /v1/onchain/solana/token-risk`
 
-- `mint` (required): Token mint address on Solana mainnet (base58, 32 bytes). Bad input → 400, not a mint → 422 (not charged)
+- `mint` (required): Token mint address on Solana mainnet (base58, 32 bytes). Bad input → 400, not a mint → 422 (not charged). Mints with millions of token accounts (USDC, USDT, wrapped SOL): the holder share is null, the other checks run
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/token-risk?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" --max-amount 0.01
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/token-risk?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" --max-amount 0.01
 ```
 
 ### Get Solana token mint supply, decimals and authorities ($0.002)
