@@ -1,11 +1,11 @@
 ---
 name: agent-run-and-storage
-description: "Give an agent a code sandbox and storage without any cloud account, through the remote 1gateway API, paid per call with x402 (USDC). Use when an agent must run Python, JavaScript or TypeScript in isolation, store a file and share a link, publish an HTML page, remember notes between runs, or split work across agents with a queue."
+description: "Give an agent a code sandbox and storage without any cloud account, through the remote 1gateway API, paid per call with x402 (USDC). Use when an agent must run Python, JavaScript or TypeScript in isolation, store a file and share a link, publish an HTML page or a small static site, remember notes between runs, or split work across agents with a queue."
 license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.4"
+  version: "1.0.5"
   openclaw:
     emoji: "⚙️"
     homepage: https://1gateway.dev
@@ -30,7 +30,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 | When | Route | Price (USDC) |
 |---|---|---|
 | Run a program in a fresh container | `/v1/agent/run` | $0.005 to $0.01 |
-| Store a file, or publish an HTML page | `/v1/agent/files/upload` | $0.006 to $0.2036 |
+| Store a file, or publish an HTML page or a folder as a site | `/v1/agent/files/upload` | $0.006 to $0.2036 |
 | Save a value under a key | `/v1/agent/kv/put` | $0.003 |
 | Read it back | `/v1/agent/kv/get` | $0.002 |
 | Save a note to find later by meaning | `/v1/agent/memory/put` | $0.005 |
@@ -45,9 +45,13 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 - Runs have pandas, numpy and matplotlib. Files written to `/workspace/out` come back in the answer. A run ends after 30 seconds,
   or 10 minutes with `background=true`.
 - Stored data is not encrypted. Do not save passwords, keys or personal data.
-- An HTML page (up to 25 MB, one file) opens at its own address, the `pageUrl` in the answer. Scripts, localStorage, calls
+- An HTML page (one file, up to 25 MB) opens at its own address, the `pageUrl` in the answer. Scripts, localStorage, calls
   to other APIs, forms, images from any https site and YouTube or map embeds work; wallet code and password fields are refused.
   The answer's `notes` name the parts of the page that will not work. Never put an API key in a page: every visitor can read it.
+- A folder can be a site: upload it as one zip with `index.html` at its top (`cd my-site && zip -r ../site.zip .`, then POST
+  the zip with `visibility=public`). Relative paths and links between its pages work as in the folder. At most 25 MB unpacked,
+  300 files, 100 images and 256 KB of text and script together, so load large libraries from a CDN. A site with many images
+  can take up to a minute to upload. To change it, upload the whole folder again with `previous=<file id>`.
 - A page can load your other public files (data, .js, .css, sound) by their `url`. Upload new data with `previous=<file id>` and
   the page shows it without being uploaded again. Each file has its own expiry, so extend them together.
 - A public file or page can be opened by anyone with the link. Ask the user before publishing their content.
@@ -113,7 +117,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/agent/run" -m POST -H "conte
 - `filename`: Download filename (sanitized)
 - `previous`: Id of your earlier file that this one is a new version of. Once the new file is public or for sale, the earlier links lead to it; send the first id every time to keep one link for a daily report
 - `price`: With visibility=paid: the sale price in USDC, above 0 and at most 1, up to 6 decimals. Buyers pay the file owner's wallet; 1gateway takes $0.004 per sale from the owner's credits
-- `description`: With visibility=paid: what buyers see before paying (checked by the safety model, adds $0.0006)
+- `description`: With visibility=paid: what buyers see before paying (checked by the safety model with the file name; see the price rule)
 - `confirm_payout`: With visibility=paid, on a wallet's first listing: the owner's own wallet address, confirming that buyers pay it directly
 - `networks`: With visibility=paid: where the owner takes USDC: base, injective, or base,injective. Left out: base, or the current list when the file (or the version it follows) is already for sale
 

@@ -201,7 +201,7 @@ return a secret instead: reading their status with it is free, and their webhook
 
 | Path | What | Price |
 |---|---|---|
-| `/v1/agent/files/upload` | Store a file (PNG, JPEG, WebP, PDF, JSON, CSV, text, .js, .css, sound) for 1-30 days (default 7) with a private or public link on 1storage.dev, or publish an HTML page (up to 25 MB; it can call APIs and load your other public files) that people open in a browser at its own address | $0.006+ by size and screened text, quoted before payment |
+| `/v1/agent/files/upload` | Store a file (PNG, JPEG, WebP, PDF, JSON, CSV, text, .js, .css, sound) for 1-30 days (default 7) with a private or public link on 1storage.dev, or publish an HTML page, or a folder as one zip with an index.html (up to 25 MB; it can call APIs and load your other public files), that people open in a browser at its own address | $0.006+ by size and screened text, quoted before payment |
 | `/v1/agent/files/info`, `list`, `sign`, `visibility`, `touch`, `delete` | Manage your files: details, list, signed download URL, public/private, keep longer at the same URL, delete | from $0.002 (`touch` $0.003; `sign` and `visibility` can cost more for large files) |
 | `/v1/agent/kv/put`, `get`, `list`, `delete`, `touch` | Key-value storage per wallet, TTL 1-90 days | put $0.003, others $0.002 |
 | `/v1/agent/queue/push`, `claim`, `ack`, `nack`, `touch`, `stats` | A work queue per wallet: each job goes to one worker, with leases (extend one with `touch`) and dead-lettering | $0.002 each |

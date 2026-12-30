@@ -221,12 +221,12 @@ const { markdown } = await res.json();
 - Prompts are screened for safety. Tell people when an image or a voice was made by AI.`,
   },
   {
-    name: "agent-run-and-storage", covers: "Isolated code runs, files and pages, key-value data, semantic memory, work queue", emoji: "⚙️", version: "1.0.4", title: "Run code and keep state", ex: "/v1/agent/run",
-    description: "Give an agent a code sandbox and storage without any cloud account, through the remote 1gateway API, paid per call with x402 (USDC). Use when an agent must run Python, JavaScript or TypeScript in isolation, store a file and share a link, publish an HTML page, remember notes between runs, or split work across agents with a queue.",
+    name: "agent-run-and-storage", covers: "Isolated code runs, files and pages, key-value data, semantic memory, work queue", emoji: "⚙️", version: "1.0.5", title: "Run code and keep state", ex: "/v1/agent/run",
+    description: "Give an agent a code sandbox and storage without any cloud account, through the remote 1gateway API, paid per call with x402 (USDC). Use when an agent must run Python, JavaScript or TypeScript in isolation, store a file and share a link, publish an HTML page or a small static site, remember notes between runs, or split work across agents with a queue.",
     tags: ["sandbox", "code-execution", "file-storage", "agent-memory", "queue"],
     routes: [
       ["/v1/agent/run", "Run a program in a fresh container"],
-      ["/v1/agent/files/upload", "Store a file, or publish an HTML page"],
+      ["/v1/agent/files/upload", "Store a file, or publish an HTML page or a folder as a site"],
       ["/v1/agent/kv/put", "Save a value under a key"],
       ["/v1/agent/kv/get", "Read it back"],
       ["/v1/agent/memory/put", "Save a note to find later by meaning"],
@@ -241,9 +241,13 @@ const { markdown } = await res.json();
 - Runs have pandas, numpy and matplotlib. Files written to \`/workspace/out\` come back in the answer. A run ends after 30 seconds,
   or 10 minutes with \`background=true\`.
 - Stored data is not encrypted. Do not save passwords, keys or personal data.
-- An HTML page (up to 25 MB, one file) opens at its own address, the \`pageUrl\` in the answer. Scripts, localStorage, calls
+- An HTML page (one file, up to 25 MB) opens at its own address, the \`pageUrl\` in the answer. Scripts, localStorage, calls
   to other APIs, forms, images from any https site and YouTube or map embeds work; wallet code and password fields are refused.
   The answer's \`notes\` name the parts of the page that will not work. Never put an API key in a page: every visitor can read it.
+- A folder can be a site: upload it as one zip with \`index.html\` at its top (\`cd my-site && zip -r ../site.zip .\`, then POST
+  the zip with \`visibility=public\`). Relative paths and links between its pages work as in the folder. At most 25 MB unpacked,
+  300 files, 100 images and 256 KB of text and script together, so load large libraries from a CDN. A site with many images
+  can take up to a minute to upload. To change it, upload the whole folder again with \`previous=<file id>\`.
 - A page can load your other public files (data, .js, .css, sound) by their \`url\`. Upload new data with \`previous=<file id>\` and
   the page shows it without being uploaded again. Each file has its own expiry, so extend them together.
 - A public file or page can be opened by anyone with the link. Ask the user before publishing their content.`,
