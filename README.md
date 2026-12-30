@@ -99,7 +99,7 @@ hosted API and pay for it (AgentCash, Coinbase Wallet MCP, prepaid 1gateway cred
 | [`document-tools`](skills/document-tools/SKILL.md) | PDF, DOCX and web page to Markdown, OCR, key facts as JSON, PDF and PNG rendering, screenshots | $0.003–$0.015 |
 | [`hwp-remote-to-markdown`](skills/hwp-remote-to-markdown/SKILL.md) | Korean HWP/HWPX (also PDF, DOCX, HTML) to Markdown | $0.003–$0.01 |
 | [`ai-media-tools`](skills/ai-media-tools/SKILL.md) | Image generation, image understanding, transcription, speech, translation | $0.003–$0.064 |
-| [`agent-run-and-storage`](skills/agent-run-and-storage/SKILL.md) | Isolated code runs, files and pages, key-value data, semantic memory, work queue | $0.002–$0.1848 |
+| [`agent-run-and-storage`](skills/agent-run-and-storage/SKILL.md) | Isolated code runs, files and pages, key-value data, semantic memory, work queue | $0.002–$0.2036 |
 | [`agent-email-and-approval`](skills/agent-email-and-approval/SKILL.md) | Email inbox and sending, human approval, timers, webhook inbox | $0.003–$1.00 |
 | [`weather-fx-and-time`](skills/weather-fx-and-time/SKILL.md) | World weather, ECB exchange rates, time zones, meeting times, business days | $0.002–$0.003 |
 | [`website-and-domain-check`](skills/website-and-domain-check/SKILL.md) | Uptime, security and SEO audit, DNS and domain age, metadata, email address check | $0.002–$0.01 |
@@ -201,7 +201,7 @@ return a secret instead: reading their status with it is free, and their webhook
 
 | Path | What | Price |
 |---|---|---|
-| `/v1/agent/files/upload` | Store a file (PNG, JPEG, WebP, PDF, JSON, CSV, text) for 1-30 days (default 7) with a private or public link on 1storage.dev, or publish an HTML page (up to 1 MB, sandboxed) that people open in a browser | $0.006+ by size and screened text, quoted before payment |
+| `/v1/agent/files/upload` | Store a file (PNG, JPEG, WebP, PDF, JSON, CSV, text) for 1-30 days (default 7) with a private or public link on 1storage.dev, or publish an HTML page (up to 25 MB, no calls to other sites) that people open in a browser at its own address | $0.006+ by size and screened text, quoted before payment |
 | `/v1/agent/files/info`, `list`, `sign`, `visibility`, `touch`, `delete` | Manage your files: details, list, signed download URL, public/private, keep longer at the same URL, delete | from $0.002 (`touch` $0.003; `sign` and `visibility` can cost more for large files) |
 | `/v1/agent/kv/put`, `get`, `list`, `delete`, `touch` | Key-value storage per wallet, TTL 1-90 days | put $0.003, others $0.002 |
 | `/v1/agent/queue/push`, `claim`, `ack`, `nack`, `touch`, `stats` | A work queue per wallet: each job goes to one worker, with leases (extend one with `touch`) and dead-lettering | $0.002 each |

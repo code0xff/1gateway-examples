@@ -221,7 +221,7 @@ const { markdown } = await res.json();
 - Prompts are screened for safety. Tell people when an image or a voice was made by AI.`,
   },
   {
-    name: "agent-run-and-storage", covers: "Isolated code runs, files and pages, key-value data, semantic memory, work queue", emoji: "⚙️", version: "1.0.2", title: "Run code and keep state", ex: "/v1/agent/run",
+    name: "agent-run-and-storage", covers: "Isolated code runs, files and pages, key-value data, semantic memory, work queue", emoji: "⚙️", version: "1.0.3", title: "Run code and keep state", ex: "/v1/agent/run",
     description: "Give an agent a code sandbox and storage without any cloud account, through the remote 1gateway API, paid per call with x402 (USDC). Use when an agent must run Python, JavaScript or TypeScript in isolation, store a file and share a link, publish an HTML page, remember notes between runs, or split work across agents with a queue.",
     tags: ["sandbox", "code-execution", "file-storage", "agent-memory", "queue"],
     routes: [
@@ -241,6 +241,9 @@ const { markdown } = await res.json();
 - Runs have pandas, numpy and matplotlib. Files written to \`/workspace/out\` come back in the answer. A run ends after 30 seconds,
   or 10 minutes with \`background=true\`.
 - Stored data is not encrypted. Do not save passwords, keys or personal data.
+- An HTML page (up to 25 MB, one file) opens at its own address, the \`pageUrl\` in the answer. Scripts, localStorage, images from
+  any https site and YouTube or map embeds work; calls to other sites' APIs and forms that send data out are blocked. The answer's
+  \`notes\` name the parts of the page that will not work.
 - A public file or page can be opened by anyone with the link. Ask the user before publishing their content.`,
   },
   {
