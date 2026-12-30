@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.3"
+  version: "1.0.4"
   openclaw:
     emoji: "⚙️"
     homepage: https://1gateway.dev
@@ -45,9 +45,11 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 - Runs have pandas, numpy and matplotlib. Files written to `/workspace/out` come back in the answer. A run ends after 30 seconds,
   or 10 minutes with `background=true`.
 - Stored data is not encrypted. Do not save passwords, keys or personal data.
-- An HTML page (up to 25 MB, one file) opens at its own address, the `pageUrl` in the answer. Scripts, localStorage, images from
-  any https site and YouTube or map embeds work; calls to other sites' APIs and forms that send data out are blocked. The answer's
-  `notes` name the parts of the page that will not work.
+- An HTML page (up to 25 MB, one file) opens at its own address, the `pageUrl` in the answer. Scripts, localStorage, calls
+  to other APIs, forms, images from any https site and YouTube or map embeds work; wallet code and password fields are refused.
+  The answer's `notes` name the parts of the page that will not work. Never put an API key in a page: every visitor can read it.
+- A page can load your other public files (data, .js, .css, sound) by their `url`. Upload new data with `previous=<file id>` and
+  the page shows it without being uploaded again. Each file has its own expiry, so extend them together.
 - A public file or page can be opened by anyone with the link. Ask the user before publishing their content.
 
 ## How to pay
