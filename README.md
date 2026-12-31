@@ -194,8 +194,8 @@ Prices checked against live 402 quotes and `openapi.json` on 2026-12-14, USDC pe
 ## Agent cloud
 
 Tools an agent uses while it works: storage, scheduling, people and code. Files, key-value data, queues and memories
-belong to the paying wallet, so those routes need an EVM payment (Base, Monad, Polygon or Arbitrum); email does too,
-because the recipient agrees to mail from one wallet. Watches, timers, approvals, inboxes, webhooks and background runs
+belong to the wallet that pays, on any network in the quote (a Solana wallet is separate from an EVM one); email is sent
+as that wallet too, because the recipient agrees to mail from one wallet. Watches, timers, approvals, inboxes, webhooks and background runs
 return a secret instead: reading their status with it is free, and their webhooks are signed
 (see [`examples/webhook-verify/`](examples/webhook-verify/)).
 
