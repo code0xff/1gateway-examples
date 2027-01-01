@@ -30,7 +30,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 | When | Route | Price (USDC) |
 |---|---|---|
 | Run a program in a fresh container | `/v1/agent/run` | $0.005 to $0.01 |
-| Store a file, or publish an HTML page or a folder as a site | `/v1/agent/files/upload` | $0.006 to $0.2036 |
+| Store a file, or publish an HTML page or a folder as a site | `/v1/agent/files/upload` | $0.006 to $1.00 |
 | Save a value under a key | `/v1/agent/kv/put` | $0.003 |
 | Read it back | `/v1/agent/kv/get` | $0.002 |
 | Save a note to find later by meaning | `/v1/agent/memory/put` | $0.005 |
@@ -108,7 +108,7 @@ console.log(await res.json());
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/agent/run" -m POST -H "content-type: application/json" -b '{"language":"python","code":"import pandas as pd\nprint(pd.Series([1, 2, 3]).mean())"}' --max-amount 0.005
 ```
 
-### Upload a file or publish an HTML page people can open ($0.006 to $0.2036)
+### Upload a file or publish an HTML page people can open ($0.006 to $1.00)
 
 `POST /v1/agent/files/upload`
 
@@ -116,6 +116,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/agent/run" -m POST -H "conte
 - `ttl_days`: Days to keep the file, 1-30 (default 7); same price for any length
 - `filename`: Download filename (sanitized)
 - `previous`: Id of your earlier file that this one is a new version of. Once the new file is public or for sale, the earlier links lead to it; send the first id every time to keep one link for a daily report
+- `name`: Optional address of your choice, https://{name}.1storage.dev, for a public file: $1 in all for 30 days (ttl_days=30). 5-30 lowercase letters, digits, single -; role and brand names refused. It stays with the paying wallet and leads to the newest version; new versions keep it at the normal price
 - `price`: With visibility=paid: the sale price in USDC, above 0 and at most 1, up to 6 decimals. Buyers pay the file owner's wallet; 1gateway takes $0.004 per sale from the owner's credits
 - `description`: With visibility=paid: what buyers see before paying (checked by the safety model with the file name; see the price rule)
 - `confirm_payout`: With visibility=paid, on a wallet's first listing: the owner's own wallet address, confirming that buyers pay it directly
