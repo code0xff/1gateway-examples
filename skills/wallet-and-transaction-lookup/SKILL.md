@@ -29,13 +29,13 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 
 | When | Route | Price (USDC) |
 |---|---|---|
-| Token balances of an EVM wallet | `/v1/onchain/balances` | $0.002 |
-| Token balances of a Solana wallet | `/v1/onchain/solana/balances` | $0.002 |
+| Token balances of an EVM wallet | `/v1/onchain/balances` | $0.003 |
+| Token balances of a Solana wallet | `/v1/onchain/solana/balances` | $0.003 |
 | What a transaction did, in plain English | `/v1/onchain/tx/explain` | $0.005 |
 | Status, decoded transfers and fee of an EVM transaction | `/v1/onchain/tx/receipt` | $0.005 |
 | Status and balance changes of a Solana transaction | `/v1/onchain/solana/tx` | $0.005 |
 | Who a wallet deals with, and who funded it first | `/v1/onchain/wallet-related` | $0.01 |
-| Current gas cost per action | `/v1/onchain/gas` | $0.002 |
+| Current gas cost per action | `/v1/onchain/gas` | $0.003 |
 
 ## Good to know
 
@@ -65,7 +65,7 @@ import { ExactEvmScheme } from "@x402/evm";
 import { privateKeyToAccount } from "viem/accounts";
 const payFetch = wrapFetchWithPaymentFromConfig(fetch, {
   schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(privateKeyToAccount(process.env.X402_WALLET_KEY as `0x${string}`)) }],
-  spendControls: { maxAmountPerPayment: "$0.002" }, // refuse anything pricier than expected
+  spendControls: { maxAmountPerPayment: "$0.003" }, // refuse anything pricier than expected
 });
 const res = await payFetch("https://1gateway.dev/v1/onchain/balances?address=0x6246eee0355Dd7A93C888fE59e1151388A0cC5a1");
 console.log(await res.json());
@@ -73,7 +73,7 @@ console.log(await res.json());
 
 ## Calls
 
-### Get an EVM wallet's gas token and ERC-20 balances ($0.002)
+### Get an EVM wallet's gas token and ERC-20 balances ($0.003)
 
 `GET /v1/onchain/balances`
 
@@ -82,17 +82,17 @@ console.log(await res.json());
 - `tokens`: Up to 20 comma-separated ERC-20 contract addresses on the chosen chain. Omit for the default set. A contract that is not an ERC-20 is listed with status not_an_erc20.
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/balances?address=0x6246eee0355Dd7A93C888fE59e1151388A0cC5a1" --max-amount 0.002
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/balances?address=0x6246eee0355Dd7A93C888fE59e1151388A0cC5a1" --max-amount 0.003
 ```
 
-### Get a Solana wallet's SOL and token balances ($0.002)
+### Get a Solana wallet's SOL and token balances ($0.003)
 
 `GET /v1/onchain/solana/balances`
 
 - `address` (required): Wallet address on Solana mainnet (base58, 32 bytes). Bad input → 400 (not charged)
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/balances?address=CV8t6fnSsckB3bzJSVRxQjVvTgdB35q11Fu3eaF1nz8u" --max-amount 0.002
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/balances?address=CV8t6fnSsckB3bzJSVRxQjVvTgdB35q11Fu3eaF1nz8u" --max-amount 0.003
 ```
 
 ### Summarize a Solana or Base transaction in plain English ($0.005)
@@ -140,14 +140,14 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/tx?tx=5Xg1wCo
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/wallet-related?address=0xd0b53D9277642d899DF5C87A3966A349A798F224" --max-amount 0.01
 ```
 
-### Estimate gas and fees per action on major EVM chains ($0.002)
+### Estimate gas and fees per action on major EVM chains ($0.003)
 
 `GET /v1/onchain/gas`
 
 - `chain`: Chain (default base); all = the four compared. Bad value → 400 before payment (not charged)
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/gas" --max-amount 0.002
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/gas" --max-amount 0.003
 ```
 
 ## More

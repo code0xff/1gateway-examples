@@ -34,7 +34,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 | One crypto address | `/v1/compliance/sanctions/address` | $0.005 |
 | Up to 50 crypto addresses | `/v1/compliance/sanctions/address/batch` | $0.01 |
 | Every party of a transaction | `/v1/compliance/sanctions/tx` | $0.01 |
-| Whether an issuer froze USDC, USDT or EURC for an address | `/v1/compliance/stablecoin-freezes` | $0.003 |
+| Whether an issuer froze USDC, USDT or EURC for an address | `/v1/compliance/stablecoin-freezes` | $0.003 to $0.006 |
 
 ## Reading the result
 
@@ -132,7 +132,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/compliance/sanctions/address
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/compliance/sanctions/tx?tx=0xffbdcb7953401111c60d780212c77c6e01f82295cda8670a9e63a2574a01be32" --max-amount 0.01
 ```
 
-### Monitor USDC, USDT and EURC issuer freezes for an address ($0.003)
+### Monitor USDC, USDT and EURC issuer freezes for an address ($0.003 to $0.006)
 
 `GET /v1/compliance/stablecoin-freezes`
 

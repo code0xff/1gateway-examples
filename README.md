@@ -65,7 +65,7 @@ Each one is a task an agent finishes on its own. Prices are USDC per run on Base
 |---|---|---|---|
 | [pulse-brief](examples/crypto/pulse-brief/README.md) | Reads a one-call market snapshot and summarizes it in three lines | crypto/pulse | $0.002 |
 | [funding-scout](examples/crypto/funding-scout/README.md) | Finds the most crowded Hyperliquid perp, checks how unusual its funding is, compares venues | screener, funding-history, perp/funding | $0.016 |
-| [token-vet](examples/crypto/token-vet/README.md) | Checks an unfamiliar Base token for risk, price and price impact before buying; stops early on a red flag | token/risk, prices, swap/quote | $0.015 |
+| [token-vet](examples/crypto/token-vet/README.md) | Checks an unfamiliar Base token for risk, price and price impact before buying; stops early on a red flag | token/risk, prices, swap/quote | $0.017 |
 
 ```bash
 git clone https://github.com/code0xff/1gateway-examples && cd 1gateway-examples
@@ -90,9 +90,9 @@ hosted API and pay for it (AgentCash, Coinbase Wallet MCP, prepaid 1gateway cred
 |---|---|---|
 | [`web-research`](skills/web-research/SKILL.md) | Web search, page to Markdown, cited answers, page to JSON, news briefs | $0.002–$0.02 |
 | [`crypto-market-data`](skills/crypto-market-data/SKILL.md) | Prices, market pulse, funding across venues, Hyperliquid candles and depth, stablecoins | $0.002–$0.01 |
-| [`wallet-and-transaction-lookup`](skills/wallet-and-transaction-lookup/SKILL.md) | Balances, transactions explained, counterparties and gas on Base, Ethereum, Arbitrum, Monad and Solana | $0.002–$0.01 |
-| [`base-token-risk`](skills/base-token-risk/SKILL.md) | Honeypot and rug-pull signals for ERC-20 tokens on Base, Ethereum and Arbitrum | $0.002–$0.011 |
-| [`solana-token-check`](skills/solana-token-check/SKILL.md) | Rug-pull signals for Solana tokens, new pump.fun launches | $0.002–$0.01 |
+| [`wallet-and-transaction-lookup`](skills/wallet-and-transaction-lookup/SKILL.md) | Balances, transactions explained, counterparties and gas on Base, Ethereum, Arbitrum, Monad and Solana | $0.003–$0.01 |
+| [`base-token-risk`](skills/base-token-risk/SKILL.md) | Honeypot and rug-pull signals for ERC-20 tokens on Base, Ethereum and Arbitrum | $0.003–$0.011 |
+| [`solana-token-check`](skills/solana-token-check/SKILL.md) | Rug-pull signals for Solana tokens, new pump.fun launches | $0.003–$0.01 |
 | [`us-company-research`](skills/us-company-research/SKILL.md) | SEC filings, insider trades, 13F holdings, company intelligence | $0.003–$0.035 |
 | [`sanctions-and-kyb-check`](skills/sanctions-and-kyb-check/SKILL.md) | OFAC, EU and UK screening of names, wallets and transactions; LEI and EU VAT | $0.003–$0.02 |
 | [`package-security-check`](skills/package-security-check/SKILL.md) | Known vulnerabilities and fixed versions of npm, PyPI, crates.io and Go packages | $0.003 |
@@ -180,14 +180,14 @@ Prices checked against live 402 quotes and `openapi.json` on 2026-12-14, USDC pe
 | `/v1/time/convert` | Time-zone conversion: one instant in many zones, DST-aware, offsets, business hours | $0.002 |
 | `/v1/web/site-profile` | Site profile: page metadata + security headers + robots/llms.txt + DNS, mail auth and domain age in one call | $0.01 |
 | `/v1/onchain/token/risk` | Token risk: honeypot and rug-pull signals (Base, Ethereum, Arbitrum; buy/sell simulation, contract risk signals) | $0.01 |
-| `/v1/onchain/prices` | DEX pool prices in USD for Base and Solana tokens, with pool depth and confidence | $0.003 |
-| `/v1/onchain/swap/quote` | Swap quotes on Base: effective price and price impact by size, across Uniswap and Aerodrome pools | $0.002 |
+| `/v1/onchain/prices` | DEX pool prices in USD for Base and Solana tokens, with pool depth and confidence | $0.004 |
+| `/v1/onchain/swap/quote` | Swap quotes on Base: effective price and price impact by size, across Uniswap and Aerodrome pools | $0.003 |
 | `/v1/crypto/pulse` | Crypto market pulse: BTC/ETH/SOL, Fear & Greed, perp funding, stablecoin supply | $0.002 |
 | `/v1/crypto/hyperliquid/screener` | Hyperliquid perps ranked by funding, open interest, volume, basis or premium | $0.01 |
 | `/v1/crypto/hyperliquid/funding-history` | Funding history for one perp: averages, percentile and z-score vs 7 and 30 days, open interest change | $0.004 |
 | `/v1/crypto/perp/funding` | Funding for one coin on Hyperliquid, dYdX, GMX, Lighter, Paradex and Injective, with the spread | $0.002 |
-| `/v1/onchain/balances` | Wallet balances (Base, Ethereum, Arbitrum, Monad): gas token + many ERC-20s in one call, with nonce and contract flag | $0.002 |
-| `/v1/onchain/token-info` | ERC-20 token info (Base, Ethereum, Arbitrum, Monad): name, symbol, decimals, total supply, optional holder balance and allowance | $0.002 |
+| `/v1/onchain/balances` | Wallet balances (Base, Ethereum, Arbitrum, Monad): gas token + many ERC-20s in one call, with nonce and contract flag | $0.003 |
+| `/v1/onchain/token-info` | ERC-20 token info (Base, Ethereum, Arbitrum, Monad): name, symbol, decimals, total supply, optional holder balance and allowance | $0.003 |
 | `/v1/onchain/tx/receipt` | EVM transaction receipt (Base, Ethereum, Arbitrum, Monad): status, decoded ERC-20 transfers, fee, confirmations | $0.005 |
 | `/v1/convert/markdown` | Document to Markdown: web pages ($0.003), PDF and DOCX ($0.005), Korean HWP/HWPX ($0.01) | $0.003–$0.01 |
 

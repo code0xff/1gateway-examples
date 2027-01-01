@@ -32,7 +32,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 | Full list of risk signals with evidence | `/v1/onchain/token/risk` | $0.01 |
 | The same signals condensed into a short verdict | `/v1/onchain/token/verdict` | $0.011 |
 | Who can mint, pause, freeze or upgrade the token | `/v1/onchain/token/controls` | $0.003 |
-| Price impact before trading | `/v1/onchain/swap/quote` | $0.002 |
+| Price impact before trading | `/v1/onchain/swap/quote` | $0.003 |
 
 ## Reading the result
 
@@ -108,7 +108,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/token/verdict?addres
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/token/controls?address=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" --max-amount 0.003
 ```
 
-### Calculate a DEX swap quote and price impact for up to 5 sizes ($0.002)
+### Calculate a DEX swap quote and price impact for up to 5 sizes ($0.003)
 
 `GET /v1/onchain/swap/quote`
 
@@ -118,7 +118,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/token/controls?addre
 - `chain`: Chain (default base)
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/swap/quote?from=USDC&to=ETH&amounts=1000%2C100000" --max-amount 0.002
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/swap/quote?from=USDC&to=ETH&amounts=1000%2C100000" --max-amount 0.003
 ```
 
 ## More

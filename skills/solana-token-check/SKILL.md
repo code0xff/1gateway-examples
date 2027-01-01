@@ -30,7 +30,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 | When | Route | Price (USDC) |
 |---|---|---|
 | Risk signals for one token | `/v1/onchain/solana/token-risk` | $0.01 |
-| Supply, decimals, authorities and extensions only | `/v1/onchain/solana/token-info` | $0.002 |
+| Supply, decimals, authorities and extensions only | `/v1/onchain/solana/token-info` | $0.003 |
 | New pump.fun tokens of the last hour, with risk flags | `/v1/onchain/solana/meme-launches` | $0.005 |
 
 ## Reading the result
@@ -80,14 +80,14 @@ console.log(await res.json());
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/token-risk?mint=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" --max-amount 0.01
 ```
 
-### Get Solana token mint supply, decimals and authorities ($0.002)
+### Get Solana token mint supply, decimals and authorities ($0.003)
 
 `GET /v1/onchain/solana/token-info`
 
 - `mint` (required): Token mint address on Solana mainnet (base58, 32 bytes). Bad input → 400, not a mint → 422 (not charged)
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/token-info?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" --max-amount 0.002
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/solana/token-info?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" --max-amount 0.003
 ```
 
 ### List the last hour of pump.fun launches with risk flags ($0.005)

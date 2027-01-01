@@ -2,14 +2,14 @@
 
 An agent vets an unfamiliar Base token before buying: risk signals first, then price and pool depth, then the price impact of buying a given size. If the risk call shows a high-severity signal or a failed sell simulation, it stops and does not pay for the other two calls.
 
-**Cost per run: $0.015 ($0.010 if it stops early) USDC on Base.** Prices come from the live HTTP 402 quote (checked 2026-12-14); `--dry` fetches them again for you.
+**Cost per run: $0.017 ($0.010 if it stops early) USDC on Base.** Prices come from the live HTTP 402 quote (checked 2027-01-01); `--dry` fetches them again for you.
 
 | Call | Price | Why |
 |---|---|---|
 | `GET /v1/onchain/token/risk` | $0.010 | honeypot simulation, owner/mint/pause signals, pool depth. Signals, not a verdict |
-| `GET /v1/onchain/prices` | $0.003 | USD price from pool state, with depth and confidence |
-| `GET /v1/onchain/swap/quote` | $0.002 | price impact of buying `--amounts` USD of the token |
-| **Total** | **$0.015** | |
+| `GET /v1/onchain/prices` | $0.004 | USD price from pool state, with depth and confidence |
+| `GET /v1/onchain/swap/quote` | $0.003 | price impact of buying `--amounts` USD of the token |
+| **Total** | **$0.017** | |
 
 Source: [`run.ts`](run.ts). Base only. Options: `--token 0x…` (required when paying; the API checks the address and its checksum before payment), `--amounts 100,1000` (1 to 5 USD sizes).
 
@@ -49,15 +49,15 @@ Each call prints a receipt with a Basescan link. A call that fails (4xx or 5xx) 
 ```text
 Price check (free, nothing is paid), 3 calls:
   onchain/token/risk $0.010
-  onchain/prices     $0.003
-  onchain/swap/quote $0.002
-  Total              $0.015   (caps: $0.010 per call, $0.020 total)
+  onchain/prices     $0.004
+  onchain/swap/quote $0.003
+  Total              $0.017   (caps: $0.010 per call, $0.020 total)
 
 [onchain/token/risk] paid $0.010  paid, tx https://basescan.org/tx/0x…
   <SYMBOL> (<name>): riskLevel <level>, signals high <h> / medium <m>; buyOk <b>, sellOk <s>
   pool depth about $<d>
-[onchain/prices] paid $0.003  …
-[onchain/swap/quote] paid $0.002  …
+[onchain/prices] paid $0.004  …
+[onchain/swap/quote] paid $0.003  …
   buy $100: price impact <i>% via <venue>
 
 ## No stop signal from these checks. That is not a safety guarantee.

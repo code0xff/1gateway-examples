@@ -1,9 +1,9 @@
 /**
- * token-vet: vet an unfamiliar Base token before buying it. Three paid calls, $0.015 in total:
+ * token-vet: vet an unfamiliar Base token before buying it. Three paid calls, $0.017 in total:
  *   1. /v1/onchain/token/risk   $0.010  honeypot, owner/mint/pause signals, pool depth (signals, not a verdict)
- *   2. /v1/onchain/prices       $0.003  USD price and pool depth
- *   3. /v1/onchain/swap/quote   $0.002  price impact for buys of --amounts USD
- * If call 1 shows a high-severity signal or a failed sell simulation, the script stops there and saves $0.005.
+ *   2. /v1/onchain/prices       $0.004  USD price and pool depth
+ *   3. /v1/onchain/swap/quote   $0.003  price impact for buys of --amounts USD
+ * If call 1 shows a high-severity signal or a failed sell simulation, the script stops there and saves $0.007.
  *
  *   npm run token-vet -- --dry                                  # prices only (uses WETH as a stand-in token)
  *   npm run token-vet -- --token 0xAERO...address               # pays on Base

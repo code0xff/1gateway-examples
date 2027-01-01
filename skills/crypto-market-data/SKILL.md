@@ -29,14 +29,14 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 
 | When | Route | Price (USDC) |
 |---|---|---|
-| Price of a major coin by ticker | `/v1/crypto/price` | $0.002 |
-| Price of any Base or Solana token by contract address | `/v1/onchain/prices` | $0.003 |
+| Price of a major coin by ticker | `/v1/crypto/price` | $0.003 |
+| Price of any Base or Solana token by contract address | `/v1/onchain/prices` | $0.004 |
 | Market overview in one call | `/v1/crypto/pulse` | $0.002 |
 | One coin's funding compared across venues | `/v1/crypto/perp/funding` | $0.002 |
 | Rank every Hyperliquid perp by funding, open interest or volume | `/v1/crypto/hyperliquid/screener` | $0.01 |
 | OHLCV history for one market | `/v1/crypto/hyperliquid/candles` | $0.002 |
 | Depth and expected slippage for an order size | `/v1/crypto/hyperliquid/orderbook` | $0.004 |
-| Stablecoin supply and peg | `/v1/crypto/stablecoins` | $0.002 |
+| Stablecoin supply and peg | `/v1/crypto/stablecoins` | $0.003 |
 
 ## Reading the result
 
@@ -67,7 +67,7 @@ import { ExactEvmScheme } from "@x402/evm";
 import { privateKeyToAccount } from "viem/accounts";
 const payFetch = wrapFetchWithPaymentFromConfig(fetch, {
   schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(privateKeyToAccount(process.env.X402_WALLET_KEY as `0x${string}`)) }],
-  spendControls: { maxAmountPerPayment: "$0.002" }, // refuse anything pricier than expected
+  spendControls: { maxAmountPerPayment: "$0.003" }, // refuse anything pricier than expected
 });
 const res = await payFetch("https://1gateway.dev/v1/crypto/price?symbols=BTC%2CETH");
 console.log(await res.json());
@@ -75,24 +75,24 @@ console.log(await res.json());
 
 ## Calls
 
-### Get a crypto price by ticker from onchain DEX pools ($0.002)
+### Get a crypto price by ticker from onchain DEX pools ($0.003)
 
 `GET /v1/crypto/price`
 
 - `symbols` (required): 1-5 tickers, comma-separated (BTC, ETH, SOL, USDC, AERO, DEGEN, BONK, JUP, CBBTC, WETH; alias symbol). Unknown ticker → 400 before payment
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/crypto/price?symbols=BTC%2CETH" --max-amount 0.002
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/crypto/price?symbols=BTC%2CETH" --max-amount 0.003
 ```
 
-### Get token prices from onchain DEX pools with depth ($0.003)
+### Get token prices from onchain DEX pools with depth ($0.004)
 
 `GET /v1/onchain/prices`
 
 - `tokens` (required): Comma-separated chain:address list, max 10 (base:0x… ERC-20, sol:<mint> base58), or tickers BTC, ETH, SOL, USDC, AERO, DEGEN, BONK, JUP. Bad input → 400 before payment (not charged)
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/prices?tokens=base%3A0x940181a94A35A4569E4529A3CDfB74e38FD98631" --max-amount 0.003
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/prices?tokens=base%3A0x940181a94A35A4569E4529A3CDfB74e38FD98631" --max-amount 0.004
 ```
 
 ### Get a crypto market pulse: prices, sentiment and funding ($0.002)
@@ -157,7 +157,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/crypto/hyperliquid/candles?c
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/crypto/hyperliquid/orderbook?coin=BTC" --max-amount 0.004
 ```
 
-### Monitor stablecoin supply, peg and mint-burn flows onchain ($0.002)
+### Monitor stablecoin supply, peg and mint-burn flows onchain ($0.003)
 
 `GET /v1/crypto/stablecoins`
 
@@ -166,7 +166,7 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/crypto/hyperliquid/orderbook
 - `peg`: true adds peg rows: Chainlink price, deviation in bp vs $1 (EURC vs EUR/USD), feed age, ok/watch/depeg/stale
 
 ```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/crypto/stablecoins" --max-amount 0.002
+npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/crypto/stablecoins" --max-amount 0.003
 ```
 
 ## More
