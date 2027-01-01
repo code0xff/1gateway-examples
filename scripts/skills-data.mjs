@@ -249,7 +249,7 @@ const { markdown } = await res.json();
 - A public file or page can be opened by anyone with the link. Ask the user before publishing their content.`,
   },
   {
-    name: "agent-email-and-approval", covers: "Email inbox and sending, human approval, timers, webhook inbox", emoji: "✉️", version: "1.0.2", title: "Email, approvals and callbacks", ex: "/v1/agent/inbox",
+    name: "agent-email-and-approval", covers: "Email inbox and sending, human approval, timers, webhook inbox", emoji: "✉️", version: "1.0.3", title: "Email, approvals and callbacks", ex: "/v1/agent/inbox",
     description: "Let an agent receive and send email, ask a person for approval, and get called back later, through the remote 1gateway API, paid per call with x402 (USDC), no mail server or account. Use when an agent needs its own email address, must email a report, wants a human yes/no before acting, or needs a timer, a schedule or a public webhook URL.",
     tags: ["email", "human-in-the-loop", "approval", "webhook", "scheduler"],
     routes: [

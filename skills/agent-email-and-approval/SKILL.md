@@ -5,7 +5,7 @@ license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.2"
+  version: "1.0.3"
   openclaw:
     emoji: "✉️"
     homepage: https://1gateway.dev
@@ -30,7 +30,7 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 | When | Route | Price (USDC) |
 |---|---|---|
 | An email address that receives mail | `/v1/agent/inbox` | $0.01 to $1.00 |
-| Send or reply to a person who agreed to receive mail | `/v1/agent/email/send` | $0.02 |
+| Send or reply to a person who agreed to receive mail | `/v1/agent/email/send` | $0.02 to $0.0752 |
 | Ask a person to approve or choose | `/v1/agent/approval` | $0.01 |
 | A callback later, or on a schedule | `/v1/agent/timer` | $0.003 to $0.20 |
 | A public URL that stores incoming requests | `/v1/agent/webhook` | $0.01 |
@@ -79,14 +79,14 @@ console.log(await res.json());
 
 `GET /v1/agent/inbox`
 
-- `ttl_days`: How long the address lives: 1 (default, $0.01), 7 ($0.03) or 30 days ($0.1; $1 with name)
+- `ttl_days`: How long the address lives: 1 (default, $0.01), 7 ($0.03) or 30 days ($0.08; $1 with name)
 - `name`: Optional chosen address name (30-day inbox, $1): 5-30 lowercase letters, digits, single -. Role names (support, billing…) and brand names are refused. The name stays with the paying wallet after expiry
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/agent/inbox" --max-amount 0.01
 ```
 
-### Send an email (text or HTML) to a person who opted in ($0.02)
+### Send an email (text or HTML) to a person who opted in ($0.02 to $0.0752)
 
 `GET /v1/agent/email/send`, or `POST` with JSON
 

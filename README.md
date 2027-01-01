@@ -206,11 +206,11 @@ return a secret instead: reading their status with it is free, and their webhook
 | `/v1/agent/kv/put`, `get`, `list`, `delete`, `touch` | Key-value storage per wallet, TTL 1-90 days | put $0.003, others $0.002 |
 | `/v1/agent/queue/push`, `claim`, `ack`, `nack`, `touch`, `stats` | A work queue per wallet: each job goes to one worker, with leases (extend one with `touch`) and dead-lettering | $0.002 each |
 | `/v1/agent/memory/put`, `search`, `touch`, `delete` | Notes the wallet saves and finds again by meaning (vector search); `touch` keeps one longer | put $0.005, search $0.003, touch and delete $0.002 |
-| `/v1/agent/watch` | Alert on a price, wallet balance, whale transfer, filing, insider trade, Hyperliquid position, sanctions listing or site status, for 1-30 days | $0.001 + $0.002 per day ($0.004 per day for site status) |
+| `/v1/agent/watch` | Alert on a token price, a Base wallet balance, a Korean company filing, a sanctions listing or site status, for 1-30 days | $0.001 + $0.005 per day for price and balance, $0.004 for site status, $0.002 for filings and sanctions |
 | `/v1/agent/timer` | Signed webhook callback later: once, every N seconds, or on a cron schedule in any time zone | $0.003; $0.002 per callback when repeating |
 | `/v1/agent/approval` | Ask a person to approve, pick an option or fill in a short form; answer by webhook or polling | $0.01 |
-| `/v1/agent/email/send` | Email a person who agreed to mail from your wallet (consent request first, one-click unsubscribe) | $0.02 |
-| `/v1/agent/inbox` | An email address for 1, 7 or 30 days that receives mail (codes and links pulled out) and sends or replies through `/v1/agent/email/send`; a chosen name for 30 days; extend with `/v1/agent/inbox/extend` | $0.01 / $0.03 / $0.10; $1 with a chosen name |
+| `/v1/agent/email/send` | Email a person who agreed to mail from your wallet (consent request first, one-click unsubscribe) | $0.02 up to 20 KB of text, then $0.0006 per KB |
+| `/v1/agent/inbox` | An email address for 1, 7 or 30 days that receives mail (codes and links pulled out) and sends or replies through `/v1/agent/email/send`; a chosen name for 30 days; extend with `/v1/agent/inbox/extend` | $0.01 / $0.03 / $0.08; $1 with a chosen name |
 | `/v1/agent/webhook` | A public URL that stores incoming requests (webhooks, callbacks) for 1-168 h | $0.01 |
 | `/v1/agent/run` | Run Python, Node.js or TypeScript in a fresh container: 30 s in the response, or up to 10 min with `background=true`; HTTP/HTTPS allowed | $0.005; $0.008 in background |
 | `/v1/agent/job` | Run code on a schedule (cron or every N seconds), paid per run from prepaid credits | free to create; $0.007 per run in credits |
