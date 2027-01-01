@@ -1,11 +1,11 @@
 ---
 name: wallet-and-transaction-lookup
-description: "Look up wallets and transactions on Base, Ethereum, Arbitrum, Monad and Solana through the remote 1gateway API, paid per call with x402 (USDC), no RPC node or API key. Use when an agent needs token balances, a transaction's status or a plain-English explanation of it, gas costs, an ENS name, or the counterparties of a wallet."
+description: "Look up wallets and transactions on Base, Ethereum, Arbitrum, Monad and Solana through the remote 1gateway API, paid per call with x402 (USDC), no RPC node or API key. Use when an agent needs token balances, a transaction's status or a plain-English explanation of it, gas costs, or the counterparties of a wallet."
 license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.2"
+  version: "1.0.3"
   openclaw:
     emoji: "👛"
     homepage: https://1gateway.dev
@@ -36,7 +36,6 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 | Status and balance changes of a Solana transaction | `/v1/onchain/solana/tx` | $0.005 |
 | Who a wallet deals with, and who funded it first | `/v1/onchain/wallet-related` | $0.01 |
 | Current gas cost per action | `/v1/onchain/gas` | $0.002 |
-| ENS name to address, or address to name | `/v1/onchain/ens` | $0.005 |
 
 ## Good to know
 
@@ -149,17 +148,6 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/wallet-related?addre
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/gas" --max-amount 0.002
-```
-
-### Resolve an ENS name to an address, or an address to its name ($0.005)
-
-`GET /v1/onchain/ens`
-
-- `name`: ENS name to resolve (normalized with ENSIP-15; invalid → 400 before payment, not charged)
-- `address`: Alone: reverse lookup (primary name). With name: also check the name resolves to this address (matchesExpected)
-
-```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/onchain/ens" --max-amount 0.005
 ```
 
 ## More

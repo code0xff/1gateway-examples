@@ -1,11 +1,11 @@
 ---
 name: package-security-check
-description: "Check open-source packages before installing or upgrading them, through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent adds a dependency or reviews a lockfile on npm, PyPI, crates.io or Go: known vulnerabilities (CVE), fixed versions, latest version, license, deprecation and downloads."
+description: "Check open-source packages before installing or upgrading them, through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent adds a dependency or reviews a lockfile on npm, PyPI, crates.io or Go: known vulnerabilities (CVE), their severity and fixed versions."
 license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.1"
+  version: "1.0.2"
   openclaw:
     emoji: "📦"
     homepage: https://1gateway.dev
@@ -30,14 +30,12 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 | When | Route | Price (USDC) |
 |---|---|---|
 | Known vulnerabilities of one package version | `/v1/dev/vulnerabilities` | $0.003 |
-| Up to 20 packages at once | `/v1/dev/vulnerabilities/batch` | $0.005 |
-| Version, license, deprecation and health of one package | `/v1/dev/package` | $0.01 |
 
 ## Good to know
 
-- For a lockfile, send direct dependencies in batches of 20 instead of one call each.
+- One call checks one exact version. For a lockfile, start with the direct dependencies.
 - No known vulnerability is not proof of safety: a brand-new malicious package has no advisory yet. Also look at the
-  package's age, downloads and repository in `/v1/dev/package`.
+  package's age, downloads and repository on its registry page.
 - Upgrade to the listed fixed version, not blindly to the latest one.
 
 ## How to pay
@@ -81,29 +79,6 @@ console.log(await res.json());
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/dev/vulnerabilities?package=lodash&ecosystem=npm&version=4.17.15" --max-amount 0.003
-```
-
-### Check up to 20 dependencies for known vulnerabilities ($0.005)
-
-`GET /v1/dev/vulnerabilities/batch`
-
-- `packages` (required): 1-20 packages as ecosystem:name@version, comma-separated (npm:lodash@4.17.15, pypi:django@3.2.0, go:golang.org/x/net@0.17.0, cargo:time@0.1.45)
-- `ecosystem`: Default ecosystem for items written as name@version
-
-```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/dev/vulnerabilities/batch?packages=npm%3Alodash%404.17.15%2Cpypi%3Adjango%403.2.0" --max-amount 0.005
-```
-
-### Check package health: version, license, downloads and CVEs ($0.01)
-
-`GET /v1/dev/package`
-
-- `package` (required): Package name as in its registry (npm scopes allowed: @scope/name)
-- `ecosystem` (required): Registry (case-insensitive; pip/python, cargo/rust also accepted)
-- `version`: Exact released version (default: latest); unknown version → 404, not charged
-
-```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/dev/package?package=request&ecosystem=npm" --max-amount 0.01
 ```
 
 ## More

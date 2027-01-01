@@ -90,12 +90,12 @@ hosted API and pay for it (AgentCash, Coinbase Wallet MCP, prepaid 1gateway cred
 |---|---|---|
 | [`web-research`](skills/web-research/SKILL.md) | Web search, page to Markdown, cited answers, page to JSON, news briefs | $0.002–$0.02 |
 | [`crypto-market-data`](skills/crypto-market-data/SKILL.md) | Prices, market pulse, funding across venues, Hyperliquid candles and depth, stablecoins | $0.002–$0.01 |
-| [`wallet-and-transaction-lookup`](skills/wallet-and-transaction-lookup/SKILL.md) | Balances, transactions explained, counterparties, gas and ENS on Base, Ethereum, Arbitrum, Monad and Solana | $0.002–$0.01 |
+| [`wallet-and-transaction-lookup`](skills/wallet-and-transaction-lookup/SKILL.md) | Balances, transactions explained, counterparties and gas on Base, Ethereum, Arbitrum, Monad and Solana | $0.002–$0.01 |
 | [`base-token-risk`](skills/base-token-risk/SKILL.md) | Honeypot and rug-pull signals for ERC-20 tokens on Base, Ethereum and Arbitrum | $0.002–$0.011 |
 | [`solana-token-check`](skills/solana-token-check/SKILL.md) | Rug-pull signals for Solana tokens, new pump.fun launches | $0.002–$0.01 |
-| [`us-company-research`](skills/us-company-research/SKILL.md) | SEC filings, insider trades, 13F holdings, company intelligence, federal rules | $0.003–$0.035 |
+| [`us-company-research`](skills/us-company-research/SKILL.md) | SEC filings, insider trades, 13F holdings, company intelligence | $0.003–$0.035 |
 | [`sanctions-and-kyb-check`](skills/sanctions-and-kyb-check/SKILL.md) | OFAC, EU and UK screening of names, wallets and transactions; LEI and EU VAT | $0.003–$0.02 |
-| [`package-security-check`](skills/package-security-check/SKILL.md) | Known vulnerabilities, license and health of npm, PyPI, crates.io and Go packages | $0.003–$0.01 |
+| [`package-security-check`](skills/package-security-check/SKILL.md) | Known vulnerabilities and fixed versions of npm, PyPI, crates.io and Go packages | $0.003 |
 | [`document-tools`](skills/document-tools/SKILL.md) | PDF, DOCX and web page to Markdown, OCR, key facts as JSON, PDF and PNG rendering, screenshots | $0.003–$0.015 |
 | [`hwp-remote-to-markdown`](skills/hwp-remote-to-markdown/SKILL.md) | Korean HWP/HWPX (also PDF, DOCX, HTML) to Markdown | $0.003–$0.01 |
 | [`ai-media-tools`](skills/ai-media-tools/SKILL.md) | Image generation, image understanding, transcription, speech, translation | $0.003–$0.064 |

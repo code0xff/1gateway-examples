@@ -51,8 +51,8 @@ export const SKILLS = [
 - This is market data, not advice. The skill never places an order.`,
   },
   {
-    name: "wallet-and-transaction-lookup", covers: "Balances, transactions explained, counterparties, gas and ENS on Base, Ethereum, Arbitrum, Monad and Solana", emoji: "👛", version: "1.0.2", title: "Wallet and transaction lookup", ex: "/v1/onchain/balances",
-    description: "Look up wallets and transactions on Base, Ethereum, Arbitrum, Monad and Solana through the remote 1gateway API, paid per call with x402 (USDC), no RPC node or API key. Use when an agent needs token balances, a transaction's status or a plain-English explanation of it, gas costs, an ENS name, or the counterparties of a wallet.",
+    name: "wallet-and-transaction-lookup", covers: "Balances, transactions explained, counterparties and gas on Base, Ethereum, Arbitrum, Monad and Solana", emoji: "👛", version: "1.0.3", title: "Wallet and transaction lookup", ex: "/v1/onchain/balances",
+    description: "Look up wallets and transactions on Base, Ethereum, Arbitrum, Monad and Solana through the remote 1gateway API, paid per call with x402 (USDC), no RPC node or API key. Use when an agent needs token balances, a transaction's status or a plain-English explanation of it, gas costs, or the counterparties of a wallet.",
     tags: ["wallet", "balances", "transaction", "solana", "base"],
     routes: [
       ["/v1/onchain/balances", "Token balances of an EVM wallet"],
@@ -62,7 +62,6 @@ export const SKILLS = [
       ["/v1/onchain/solana/tx", "Status and balance changes of a Solana transaction"],
       ["/v1/onchain/wallet-related", "Who a wallet deals with, and who funded it first"],
       ["/v1/onchain/gas", "Current gas cost per action"],
-      ["/v1/onchain/ens", "ENS name to address, or address to name"],
     ],
     body: `## Good to know
 
@@ -104,15 +103,14 @@ export const SKILLS = [
 - These are signals with evidence, not financial advice.`,
   },
   {
-    name: "us-company-research", covers: "SEC filings, insider trades, 13F holdings, company intelligence, federal rules", emoji: "🏢", version: "1.0.2", title: "U.S. company research", ex: "/v1/filings/us",
-    description: "Research U.S.-listed companies from official SEC data through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent needs 10-K, 10-Q or 8-K filings, insider buys and sells, a fund's 13F holdings, company financials with risk signals, or new federal rules and notices.",
+    name: "us-company-research", covers: "SEC filings, insider trades, 13F holdings, company intelligence", emoji: "🏢", version: "1.0.3", title: "U.S. company research", ex: "/v1/filings/us",
+    description: "Research U.S.-listed companies from official SEC data through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent needs 10-K, 10-Q or 8-K filings, insider buys and sells, a fund's 13F holdings, or company financials with risk signals.",
     tags: ["sec", "edgar", "filings", "insider-trading", "13f"],
     routes: [
       ["/v1/filings/us", "Filings and key financials, or the latest 8-K events"],
       ["/v1/filings/us/insiders", "What officers and directors bought or sold"],
       ["/v1/filings/us/13f", "What a fund holds and how it changed"],
       ["/v1/company/intelligence", "Profile, three years of financials, risks and news in one call"],
-      ["/v1/us/regs", "Federal Register rules and recent disclosures on a topic"],
     ],
     body: `## Good to know
 
@@ -139,19 +137,17 @@ export const SKILLS = [
 - Send only what the check needs: a name and a country are usually enough.`,
   },
   {
-    name: "package-security-check", covers: "Known vulnerabilities, license and health of npm, PyPI, crates.io and Go packages", emoji: "📦", version: "1.0.1", title: "Package security check", ex: "/v1/dev/vulnerabilities",
-    description: "Check open-source packages before installing or upgrading them, through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent adds a dependency or reviews a lockfile on npm, PyPI, crates.io or Go: known vulnerabilities (CVE), fixed versions, latest version, license, deprecation and downloads.",
+    name: "package-security-check", covers: "Known vulnerabilities and fixed versions of npm, PyPI, crates.io and Go packages", emoji: "📦", version: "1.0.2", title: "Package security check", ex: "/v1/dev/vulnerabilities",
+    description: "Check open-source packages before installing or upgrading them, through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent adds a dependency or reviews a lockfile on npm, PyPI, crates.io or Go: known vulnerabilities (CVE), their severity and fixed versions.",
     tags: ["security", "vulnerabilities", "cve", "npm", "pypi"],
     routes: [
       ["/v1/dev/vulnerabilities", "Known vulnerabilities of one package version"],
-      ["/v1/dev/vulnerabilities/batch", "Up to 20 packages at once"],
-      ["/v1/dev/package", "Version, license, deprecation and health of one package"],
     ],
     body: `## Good to know
 
-- For a lockfile, send direct dependencies in batches of 20 instead of one call each.
+- One call checks one exact version. For a lockfile, start with the direct dependencies.
 - No known vulnerability is not proof of safety: a brand-new malicious package has no advisory yet. Also look at the
-  package's age, downloads and repository in \`/v1/dev/package\`.
+  package's age, downloads and repository on its registry page.
 - Upgrade to the listed fixed version, not blindly to the latest one.`,
   },
   {

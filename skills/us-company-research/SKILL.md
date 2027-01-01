@@ -1,11 +1,11 @@
 ---
 name: us-company-research
-description: "Research U.S.-listed companies from official SEC data through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent needs 10-K, 10-Q or 8-K filings, insider buys and sells, a fund's 13F holdings, company financials with risk signals, or new federal rules and notices."
+description: "Research U.S.-listed companies from official SEC data through the remote 1gateway API, paid per call with x402 (USDC), no API key. Use when an agent needs 10-K, 10-Q or 8-K filings, insider buys and sells, a fund's 13F holdings, or company financials with risk signals."
 license: MIT
 homepage: https://1gateway.dev
 metadata:
   author: code0xff
-  version: "1.0.2"
+  version: "1.0.3"
   openclaw:
     emoji: "🏢"
     homepage: https://1gateway.dev
@@ -33,7 +33,6 @@ through x402, and a failed call (any 4xx or 5xx) is not charged.
 | What officers and directors bought or sold | `/v1/filings/us/insiders` | $0.006 |
 | What a fund holds and how it changed | `/v1/filings/us/13f` | $0.004 |
 | Profile, three years of financials, risks and news in one call | `/v1/company/intelligence` | $0.035 |
-| Federal Register rules and recent disclosures on a topic | `/v1/us/regs` | $0.005 |
 
 ## Good to know
 
@@ -125,22 +124,6 @@ npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/filings/us/13f?ticker=BRK-B"
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/company/intelligence?ticker=NVDA" --max-amount 0.035
-```
-
-### Fetch Federal Register rules and the latest SEC filings ($0.005)
-
-`GET /v1/us/regs`
-
-- `q`: Topic keywords (Federal Register full text; filters SEC filer names). Empty lists are not an error
-- `agency`: Federal Register agency slug
-- `doc_type`: Federal Register document type
-- `form`: SEC forms, comma-separated (8-K, 13F-HR, NPORT-P, 10-K, 10-Q, 6-K, S-1, N-CSR); default 8-K,13F-HR,NPORT-P
-- `source`: Which source (default all)
-- `days`: Look-back window in days (default 7)
-- `limit`: Max items per source (default 10)
-
-```bash
-npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/us/regs" --max-amount 0.005
 ```
 
 ## More
