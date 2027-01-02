@@ -81,6 +81,7 @@ console.log(await res.json());
 
 - `ttl_days`: How long the address lives: 1 (default, $0.01), 7 ($0.03) or 30 days ($0.08; $1 with name)
 - `name`: Optional chosen address name (30-day inbox, $1): 5-30 lowercase letters, digits, single -. Role names (support, billing…) and brand names are refused. The name stays with the paying wallet after expiry
+- `webhook`: Optional https URL (or a 1gateway webhook inbox URL) that gets one signed POST per message: sender, subject, codes and links, not the text. Set, change or remove it later for free: POST /v1/agent/inbox/{id}/webhook
 
 ```bash
 npx agentcash@0.17.1 fetch "https://1gateway.dev/v1/agent/inbox" --max-amount 0.01
